@@ -1,4 +1,4 @@
 Welcome to the qball wiki!
 
-[[Input commands]]
-[[Tutorial]]
+* [[Input commands]]
+* [[Tutorial]]
