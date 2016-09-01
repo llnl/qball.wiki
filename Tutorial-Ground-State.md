@@ -70,5 +70,15 @@ Depending on your system configuration, you might need to add the full path to t
 
 Once executed, qball will print a lot of output to the terminal. This output is in XML format, to make it more easy to parse by other codes. Unfortunately this makes the output a bit harder for humans to read.
 
+Let's have a look at the output, for this is convenient that you redirect the output like this
 
+     qball h.qbi > out.log
+
+now read the file using <tt>less out.log</tt> or your favorite text file reader.
+
+First qball will print some information about the version and the system it is running on. Then it will print back the command it receives, like this
+
+     <!-- [qball] set cell 15 0 0 0 15 0 0 0 15 -->
+
+and then the output corresponding to each command. (The <tt><!--- ---></tt> are xml comments).
 
