@@ -34,9 +34,13 @@ We also specify the cutoff for the preconditioner (in Rydberg)
 
      set ecutprec 4
 
+
+     set threshold_scf 1e-9 10
+
+
 We have now set all the values 
 
      randomize_wf
 
-     run 0 100 5
+     run 0 100
 
