@@ -1,12 +1,14 @@
 ## Qball commands
 
-Qball input files are based on commands. Commands are executed in the sequence they appear on the input files. If Qball encounters an unknown command in the input file, it assumes it is the name of an input file that should be immediately executed. Some input is controlled by variables, the value of this variables can be defined by the <tt>set</tt> command. You can find a summary of the commands and variables [[here|Input commands]].
+Qball input is based on commands that are executed in the sequence they appear on the input files. If Qball encounters an unknown command in the input file, it assumes it is the name of an input file that contain commands to execute. 
+
+Some input is controlled by variables, the value of this variables can be defined by the <tt>set</tt> command. You can find a summary of the commands and variables [[here|Input commands]].
 
 Something important to notice is that, as Qball receives commands, the order of the sentences in the input file matters.
 
 ## Creating the input file
 
-We will now generate a basic Qball input file, this can be a text file with any name you prefer. I suggest to call it <tt>hydrogen.i</tt>.
+We will now generate a basic Qball input file, this can be a text file with any name you prefer. I suggest you to call it <tt>hydrogen.i</tt>.
 
 First we define the simulation cell by setting the <tt>cell</tt> variable:
 
@@ -64,5 +66,9 @@ Now we are ready to run qball. To do this just type
 
      qball hydrogen.i
 
-Depending on your system configuration, you might need to add the full path to the qball executable (<tt>/usr/local/bin/qball</tt> for example) or you might need to add some command to get the job to run in the queue.
+Depending on your system configuration, you might need to add the full path to the qball executable (<tt>/usr/local/bin/qball</tt> for example), or you might need to add some command to get the job to run in the queue.
+
+Once executed, qball will print a lot of output to the terminal. This output is in XML format, to make it more easy to parse by other codes. Unfortunately this makes the output a bit harder for humans to read.
+
+
 
