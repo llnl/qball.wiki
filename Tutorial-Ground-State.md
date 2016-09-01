@@ -1,6 +1,14 @@
+## Qball commands
+
 Qball input files are based on commands. Commands are executed in the sequence they appear on the input files. If Qball encounters an unknown command in the input file, it assumes it is the name of an input file that should be immediately executed. Some input is controlled by variables, the value of this variables can be defined by the <tt>set</tt> command. You can find a summary of the commands and variables [[here|Input commands]].
 
-We will now generate a basic Qball input file. First we define the simulation cell by setting the <tt>cell</tt> variable:
+Something important to notice is that, as Qball receives commands, the order of the sentences in the input file matters.
+
+## Creating the input file
+
+We will now generate a basic Qball input file, this can be a text file with any name you prefer. I suggest to call it <tt>hydrogen.i</tt>.
+
+First we define the simulation cell by setting the <tt>cell</tt> variable:
 
      set cell 15 0 0 0 15 0 0 0 15
 
@@ -49,4 +57,12 @@ and now we start the calculation with the <tt>run</tt> command
      run 0 100
 
 The first value is the number of ionic iterations: 0 in this case since we are just doing an electronic ground state calculation. The second value is the maximum number of self-consistent iterations.
+
+## Running qball
+
+Now we are ready to run qball. To do this just type 
+
+     qball hydrogen.i
+
+Depending on your system configuration, you might need to add the full path to the qball executable (<tt>/usr/local/bin/qball</tt> for example) or you might need to add some command to get the job to run in the queue.
 
