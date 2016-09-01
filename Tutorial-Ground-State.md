@@ -34,13 +34,19 @@ We also specify the cutoff for the preconditioner (in Rydberg)
 
      set ecutprec 4
 
+Finally, we set the converge criterion for the self-consistent iteration as
 
-     set threshold_scf 1e-9 10
+     set threshold_scf 1e-5 4
 
+this means that we request the energy change between iteration to be less than <tt>1e-5</tt> for 4 iteration until we decide the calculation is converged.
 
-We have now set all the values 
+We have now set all the values, now we start the calculation. First we call set the initial electronic wave-functions with a random value using the command
 
      randomize_wf
 
+and now we start the calculation with the <tt>run</tt> command
+
      run 0 100
+
+The first value is the number of ionic iterations: 0 in this case since we are just doing an electronic ground state calculation. The second value is the maximum number of self-consistent iterations.
 
