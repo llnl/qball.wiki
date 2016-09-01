@@ -26,3 +26,17 @@ Next, we define the size of the plane-wave basis by setting the energy cutoff us
 
 The value is expected in Rydberg atomic units.
 
+Now we specify the optimization method, or eigensolver, for the electronic wave-functions. In this case we use the preconditioned steepest descent (PSD) method
+
+     set wf_dyn PSD
+
+We also specify the cutoff for the preconditioner (in Rydberg)
+
+     set ecutprec 4
+
+We have now set all the values 
+
+     randomize_wf
+
+     run 0 100 5
+
