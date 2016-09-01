@@ -2,7 +2,19 @@ Qball input files are based on commands. Commands are executed in the sequence t
 
 We will now generate a basic Qball input file. First we define the simulation cell by setting the <tt>cell</tt> variable:
 
-       set cell 20 0 0 0 20 0 0 0 20
+     set cell 15 0 0 0 15 0 0 0 15
 
-The values are the cell vectors in atomic units.
+The values are the cell vectors in atomic units (bohr). 
+
+Now we need to define the species using the <tt>species</tt> command
+
+     species hydrogen H_PBE.xml
+
+The first argument is the name of the species, that will be used later to define the coordinates, and the second one is the name of a pseudopotential file. Qball uses its own pseudopotential format. You can download the file [here](https://raw.githubusercontent.com/LLNL/qball/master/examples/sih4/H_PBE.xml).
+
+Now we need to add the actual atoms using the <tt>atom</tt> command
+
+     atom C1 carbon 0.0 0.0 0.0
+
+The first argument is the name of the atom, it must be unique for each atom. The second argument is the name of the species, declared previously using <tt>species</tt>. The next three numbers are the position of the atom in the cell. The value is in atomic units (Bohr). Optionally, you can add the velocity of the atom as another three numbers (in atomic units, Bohr*hbar/Hartree).
 
