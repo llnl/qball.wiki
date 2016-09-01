@@ -14,7 +14,7 @@ The first argument is the name of the species, that will be used later to define
 
 Now we need to add the actual atoms using the <tt>atom</tt> command
 
-     atom C1 carbon 0.0 0.0 0.0
+     atom H1 hydrogen 0.0 0.0 0.0
 
 The first argument is the name of the atom, it must be unique for each atom. The second argument is the name of the species, declared previously using <tt>species</tt>. The next three numbers are the position of the atom in the cell. The value is in atomic units (Bohr).
 
