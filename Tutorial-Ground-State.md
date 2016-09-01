@@ -16,5 +16,13 @@ Now we need to add the actual atoms using the <tt>atom</tt> command
 
      atom C1 carbon 0.0 0.0 0.0
 
-The first argument is the name of the atom, it must be unique for each atom. The second argument is the name of the species, declared previously using <tt>species</tt>. The next three numbers are the position of the atom in the cell. The value is in atomic units (Bohr). Optionally, you can add the velocity of the atom as another three numbers (in atomic units, Bohr*hbar/Hartree).
+The first argument is the name of the atom, it must be unique for each atom. The second argument is the name of the species, declared previously using <tt>species</tt>. The next three numbers are the position of the atom in the cell. The value is in atomic units (Bohr).
+
+Optionally, you can add the velocity of the atom as another three numbers (in atomic units, Bohr*hbar/Hartree).
+
+Next, we define the size of the plane-wave basis by setting the energy cutoff using the <tt>ecut</tt> variable
+
+     set ecut 30
+
+The value is expected in Rydberg atomic units.
 
