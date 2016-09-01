@@ -82,6 +82,6 @@ First qball will print some information about the version and the system it is r
 
 Note that qball prints <tt><!--- ---></tt> around the output, this defines as an XML comment, so that XML parsers don't get confused with it.
 
-After each command, qball will print certain output regarding the execution of that command. Have a look at each command and its output. 
+After each command, qball will print certain output about what qball is doing regarding the execution of that command. Have a look at each command and its output. 
 
 The command that does the actual work is <tt>run</tt>, find in the output file the place where it was executed. (If you are using <tt>less</tt>, the <tt>/</tt> command can be used to search.)
