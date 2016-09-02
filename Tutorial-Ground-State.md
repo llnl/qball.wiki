@@ -92,7 +92,7 @@ You will see the output for each self-consistent field (SCF) iteration a line li
 
 that gives the total energy for the iteration.
 
-After the SCF is converged, qball will print the resulting value of the energy and other quantities
+After the SCF is converged, qball will print the different energies
 
      <ekin>        0.40379697 </ekin>
      <econf>       0.00000000 </econf>
@@ -105,3 +105,16 @@ After the SCF is converged, qball will print the resulting value of the energy a
      <ets>         0.00000000 </ets>
      <etotal>     -0.44187788 </etotal>
 
+and the cell, coordinates, velocities and forces for the ions
+
+     <atomset>
+     <unit_cell 
+        a=" 15.00000000   0.00000000   0.00000000"
+        b="  0.00000000  15.00000000   0.00000000"
+        c="  0.00000000   0.00000000  15.00000000" />
+       <atom name="H1" species="hydrogen">
+       <position> 0.00000000 0.00000000 0.00000000 </position>
+       <velocity> 0.00000000 0.00000000 0.00000000 </velocity>
+       <force> -0.00002845 -0.00000682 -0.00001089 </force>
+       </atom>
+     </atomset>
