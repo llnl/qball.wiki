@@ -85,3 +85,21 @@ Note that qball prints <tt><!--- ---></tt> around the output, this defines as an
 After each command, qball will print certain output about what qball is doing regarding the execution of that command. Have a look at each command and its output. 
 
 The command that does the actual work is <tt>run</tt>, find in the output file the place where it was executed. (If you are using <tt>less</tt>, the <tt>/</tt> command can be used to search.)
+
+You will see the output for each self-consistent field (SCF) iteration a line like this
+
+     <etotal_int scf_iter="0">      5.15484219 </etotal_int>
+
+
+
+     <ekin>        0.40379697 </ekin>
+     <econf>       0.00000000 </econf>
+     <eps>        -0.23865373 </eps>
+     <enl>         0.00000000 </enl>
+     <ecoul>      -0.37773034 </ecoul>
+     <exc>        -0.22929078 </exc>
+     <esr>         0.00000000 </esr>
+     <eself>       0.39894228 </eself>
+     <ets>         0.00000000 </ets>
+     <etotal>     -0.44187788 </etotal>
+
