@@ -1,1 +1,1 @@
-[[Tutorial Ground State|Ground State]]
+# [[Tutorial Ground State|Ground State]]: The first tutorial you should follow. It teaches you the basic Qball commands and how to run a simple ground state calculation.
