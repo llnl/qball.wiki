@@ -90,7 +90,9 @@ You will see the output for each self-consistent field (SCF) iteration a line li
 
      <etotal_int scf_iter="0">      5.15484219 </etotal_int>
 
+that gives the total energy for the iteration.
 
+After the SCF is converged, qball will print the resulting value of the energy and other quantities
 
      <ekin>        0.40379697 </ekin>
      <econf>       0.00000000 </econf>
