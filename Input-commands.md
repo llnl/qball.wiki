@@ -276,7 +276,13 @@ quit]]></ac:plain-text-body></ac:structured-macro>
 <td colspan="1">Use the mditer variable to manually override the iteration # stored by a past save command.&nbsp; By default, the code will automatically save and load the iteration number whenever the wavefunction is saved or loaded.</td></tr>
 <tr>
 <td colspan="1">set savefreq [# of ionic steps]</td>
-<td colspan="1">Set this variable to automatically execute the mdsave command every savefreq ionic steps.&nbsp; This option is off by default.</td></tr></tbody></table>
+<td colspan="1">Set this variable to automatically execute the mdsave command every savefreq ionic steps.&nbsp; This option is off by default.
+</td></tr>
+<tr>
+<td colspan="1">set_velocity [atom name] [vx] [vy] [vz] </td>
+<td colspan="1">Sets the velocity of the selected atom to the specified velocity.
+</td></tr>
+</tbody></table>
 <p>&nbsp;</p>
 
 <h2>TDDFT and Ehrenfest Dynamics:&nbsp; Evolving the Electrons Explicitly in Time</h2>
