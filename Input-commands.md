@@ -278,6 +278,7 @@ quit]]></ac:plain-text-body></ac:structured-macro>
 <td colspan="1">set savefreq [# of ionic steps]</td>
 <td colspan="1">Set this variable to automatically execute the mdsave command every savefreq ionic steps.&nbsp; This option is off by default.</td></tr></tbody></table>
 <p>&nbsp;</p>
+
 <h2>TDDFT and Ehrenfest Dynamics:&nbsp; Evolving the Electrons Explicitly in Time</h2>
 <p>&nbsp;</p>
 <table>
@@ -289,8 +290,8 @@ quit]]></ac:plain-text-body></ac:structured-macro>
 <td>set TD_dt&nbsp;[electronic time step (a.u.)]</td>
 <td>The electronic time step in atomic units.&nbsp; For Ehrenfest dynamics, where both electrons and atoms evolve in time simultaneously, define both the TD_dt and dt variables.</td></tr>
 <tr>
-<td>set force_complex_wf</td>
-<td>&nbsp;</td></tr>
+<td>set force_complex_wf ON</td>
+<td>When set to "ON", this variable forces the wave-functions to be complex, even in cases that only require real wave-functions. This is necessary for TDDFT runs.</td></tr>
 <tr>
 <td>
 <p><span class="confluence-link"><br /></span></p></td>
