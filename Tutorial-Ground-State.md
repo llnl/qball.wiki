@@ -1,3 +1,5 @@
+Author: Xavier Andrade
+
 ## Qball commands
 
 Qball input is based on commands that are executed in the sequence they appear on the input files. If Qball encounters an unknown command in the input file, it assumes it is the name of an input file that contain commands to execute. 
