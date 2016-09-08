@@ -89,3 +89,7 @@ This command saves several files, one per state, in the <tt>restart/</tt> direct
 You can now go ahead and tell Qball to execute the newly created input file. After it is done, I recommend you to have a look to the <tt>md.sys</tt> to see what it is saved there.
 
 ## Real-time calculation
+
+Now that we have the set of ground-state orbitals, we can setup the real-time calculation. Create a new input file for this, call it <tt>td.i</tt>. 
+
+As before, we need to set the <tt>force_complex_wf</tt> variable to force Qball to work with complex states. 
