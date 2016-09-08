@@ -39,7 +39,7 @@ First, we generate a file with the coordinates of an aluminum supercell with 32 
      atom   Al31  aluminum  -3.826500   -7.653000   -3.826500
      atom   Al32  aluminum  -7.653000   -3.826500   -3.826500
 
-Make sure you understand what the commands in the file do.
+Make sure you understand what the commands in the file do. You will need the [[Al.xml|https://raw.githubusercontent.com/LLNL/qball/master/examples/tutorial/pseudos/Al.xml]] pseudopotential file.
 
 Now, lets create the input file for a ground state calculation. You could call it <tt>gs.i</tt>. First, you need to force Qball to use complex wave-functions with the <tt>force_complex</tt> variable.
 
@@ -51,4 +51,9 @@ Then we load the atoms of the aluminum supercell, simply by putting the name of 
 
      al32.sys
 
-Now we need to add the proton to the system. 
+Now we need to add the proton to the system. First you will need a pseudopotential for hydrogen, you can find it [[here|https://raw.githubusercontent.com/LLNL/qball/master/examples/tutorial/pseudos/H.xml]]. Place the proton at coordinates <tt>0.00000 1.91325 1.91325</tt> using the <tt>atom</tt> command. To add an atom without electrons we have to append a <tt>+</tt> sign to the name of the atom, for example call it <tt>"+proton"</tt>.
+
+Now add the standard commands to set a ground state calculation, using an energy cutoff of 30 Rydberg, a preconditioner cutoff of 4 Rydberg, and a threshold of 1e-6 for 5 steps.
+
+
+
