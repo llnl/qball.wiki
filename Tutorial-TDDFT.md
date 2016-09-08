@@ -55,5 +55,5 @@ Now we need to add the proton to the system. First you will need a pseudopotenti
 
 Now add the standard commands to set a ground state calculation, using an energy cutoff of 30 Rydberg, a preconditioner cutoff of 4 Rydberg, and a threshold of 1e-6 for 5 steps.
 
-
+Since the system is metallic we have to adjust a few parameters. First, we will use the PSDA diagonalizer.
 
