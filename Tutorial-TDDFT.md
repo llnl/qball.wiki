@@ -85,3 +85,7 @@ This will generate an file in the Qball input format, that we can load from othe
       save -states restart/md
 
 This command saves several files, one per state, in the <tt>restart/</tt> directory.
+
+You can now go ahead and tell Qball to execute the newly created input file. After it is done, I recommend you to have a look to the <tt>md.sys</tt> to see what it is saved there.
+
+## Real-time calculation
