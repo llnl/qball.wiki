@@ -2,6 +2,8 @@ Authors: Xavier Andrade and Alfredo Correa
 
 In this tutorial you will learn how to do an Ehrenfest-TDDFT molecular-dynamics simulation with Qball. We will be doing a calculation of electronic stopping of a proton in Aluminum. This is the force that fast particule feels when entering a material.
 
+## Ground state calculation
+
 First, we generate a file with the coordinates of an aluminum supercell with 32 atoms (for actual calculations you probably need a larger cell). Call it <tt>al32.sys</tt> and copy the following content:
 
      set cell 15.306 0.0 0.0 0.0 15.306 0.0 0.0 0.0 15.306
@@ -70,3 +72,16 @@ Finally we reduce a bit the amount of charge mixing with
 
 (the default is 0.5).
 
+We now can randomize the wave-functions and issue the run command, this time we tell qball to do 5 optimization steps per SCF iteration by passing a third value to <tt>run</tt> as this
+
+      run 0 200 5
+
+We still have to add a few command so after the calculation is done, the results are saved to use them as a starting point for the real-time calculation. First we save the coordinates using the <tt>savesys</tt> command
+
+      savesys md.sys
+
+This will generate an file in the Qball input format, that we can load from other input files. Then, we save the wave-functions with the <tt>save</tt> command
+
+      save -states restart/md
+
+This command saves several files, one per state, in the <tt>restart/</tt> directory.
