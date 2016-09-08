@@ -86,10 +86,51 @@ This will generate an file in the Qball input format, that we can load from othe
 
 This command saves several files, one per state, in the <tt>restart/</tt> directory.
 
-You can now go ahead and tell Qball to execute the newly created input file. After it is done, I recommend you to have a look to the <tt>md.sys</tt> to see what it is saved there.
+You can now go ahead and tell Qball to execute the newly created input file. Carefully check the output for things that might have gone wrong, Qball tends to keep going even when something failed (we are working to change that).
 
-## Real-time calculation
+After the run is successful, I recommend you to have a look to the <tt>md.sys</tt> to see what it is saved there.
+
+## Setting up the real-time calculation
 
 Now that we have the set of ground-state orbitals, we can setup the real-time calculation. Create a new input file for this, call it <tt>td.i</tt>. 
 
-As before, we need to set the <tt>force_complex_wf</tt> variable to force Qball to work with complex states. 
+As before, the first thing to do is to set the <tt>force_complex_wf</tt> variable to force Qball to work with complex states. We also need to set the energy cutoff to the value we used before. After that, we load the saved geometry in the input file with
+
+      md.sys
+
+and the we load the wave-functions that we obtained from the ground state calculation with
+
+      load -states restart/md
+
+If you had a look at the <tt>md.sys</tt> you probably noticed that after the positions for each atom, there are three zeros, these are the velocities. So to get the proton moving in our real-time calculation, we need to give it some velocity, we do this with the <tt>set_velocity</tt> command. For example, to set a velocity of 0.1 atomic units in the x direction we add
+
+      set_velocity +proton 0.1 0.0 0.0
+
+to our input file. Of course, we could have set the velocity when we added the proton while setting up the ground state calculation. However, using <tt>set_velocity</tt> is more convenient since we can change the velocity without having to redo the ground state calculation (that does not depend on the ionic velocities in any case).
+
+Now we need to tell Qball how to propagate the electrons and the ions. For the electrons, we set the variable <tt>wf_dyn</tt>. In real-time TDDFT this variable selects the propagator we want to use. In this case we want the enforced time-reversal symmetry propagator, so we set it to <tt>ETRS</tt> (fourth-order Runge-Kutta, <tt>FORK</tt>, is another reasonable alternative). For the ions the variable us called <tt>atoms_dyn</tt>. If we want to do molecular dynamics we set it to <tt>MD</tt>.
+
+Finally, we need to set time-step for the time integration. In Qball this is controlled by two variables, <tt>dt</tt> for the ions, and <tt>TD_dt</tt> for the electrons. Both must have the same value. We need to do some work to find the optimum value for the time-step, we will do this in the next step, for the moment set it to <tt>0.1</tt>.
+
+We now can add the run command, for TDDFT the first number will determine the number of time-step we want to do and the second number should always be 1. So, to 100 iteration we would use
+
+     run 100 1
+
+With this, we should have a complete Qball input file for a TDDFT run. Check that it works and that there are no errors in the execution.
+
+## Finding the optimal time-step
+
+For TDDFT simulations we want to use a time-step that is as large as possible, as this makes our calculation faster. However, for values that are too large, the propagation will become unstable. 
+
+So we need to do a few runs of trial and error to determine what is the maximum time-step that we can use. For example, set the time-step to <tt>1.0</tt>, and run Qball grepping the output for <tt>econst</tt> like this
+
+qball td.i | grep econst
+
+(if you are using a non-interactive queue to run you can save the output to a file and use grep over that file.)
+The value of <tt>econst</tt> is the total energy electrons plus the ionic kinetic energy. In this case it should be conserved, but you probably see its value becoming very large just after a few iteration, this is because the time-step is too large. Try different values of the time-step to find the largest one that does not make the calculation explode (do not expect a very good energy conservation in this case).
+
+The maximum time-step depends on the cutoff that you are using in your calculation, if you increase the cutoff you need to decrease your time-step.
+
+## Electronic stopping
+
+ For electronic stopping, however, it is more convenient to set it to <tt>IMPULSIVE</tt>, this moves the ions without changing their velocities from the initial value.
