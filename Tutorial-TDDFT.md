@@ -153,10 +153,14 @@ Now calculate the average stopping power. You can do this from the command line 
 
 Does the number you get looks reasonable? Compare it with the plot you just made.
 
-Now, we want to see how the electronic stopping changes with respect to the velocity of the particle. So repeat your calculations for larger velocities of up to 5 a.u., storing for each one the average stopping power. Note that faster particles require shorted simulation times.
+Now, we want to see how the electronic stopping changes with respect to the velocity of the particle. So repeat your calculations for larger velocities, I suggest you to do calculations values 1, 1.5, 2, 3, 4, and 5 a.u., storing for each one the average stopping power. You can also consider that for 0 velocity the stopping power is 0. Note that you have to adjust the simulation time for each velocity, so in each case the particle travels through the unit cell once.
 
-Plot the stopping power as a function of the velocity, what do you think is happening here?
+Plot the stopping power as a function of the velocity. Can you guess why the curve has that shape? What is the location of the maximum?
 
 == Extras
+
+Have a look at the value of <tt>econst</tt> during your propagation. You will see that the energy is not conserved. Can you guess why? You can also get the electronic stopping from the slope of this curve.
+
+What would you expect to happen if you allow the proton to do several sweeps over the unit cell? Do the simulation with an initial velocity of 1.5 a.u. and let it run for a large number of steps.
 
 If you want to know more details about electronic stopping calculations, you can check the following [[paper|https://e-reports-ext.llnl.gov/pdf/787261.pdf]].
