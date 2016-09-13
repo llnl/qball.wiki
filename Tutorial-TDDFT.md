@@ -133,4 +133,9 @@ The maximum time-step depends on the cutoff that you are using in your calculati
 
 ## Electronic stopping
 
- For electronic stopping, however, it is more convenient to set it to <tt>IMPULSIVE</tt>, this moves the ions without changing their velocities from the initial value.
+Now that we have our optimal time step, we can start the stopping calculation. 
+
+We are going to make a small change to our previous dynamic, instead of using regular molecular dynamics for the ions we are going to use <tt>IMPULSIVE</tt>, this moves the ions without changing their velocities. Since electronic stopping is a very fast process we can neglect the loss of speed of the proton, or the movement of the ions of the material.
+
+
+
