@@ -167,6 +167,6 @@ Have a look at the value of <tt>econst</tt> during your propagation. You will se
 
 What would you expect to happen if you allow the proton to do several sweeps over the unit cell? Do the simulation with an initial velocity of 1.5 a.u. and let it run for a large number of steps.
 
-The parameters we use in this tutorial are not converged to make things run fast. If you want to make predictions you should properly converge the calculation with respect to the energy cutoff, supercell size. You might also need to include semicore states in your pseudopotentials.
+In order to make things run fast, the parameters we use in this tutorial are not converged. If you want to make predictions you should properly converge the calculation with respect to the energy cutoff and supercell size. You might also need to include semicore states in your aluminum pseudopotential.
 
 If you want to know more details about electronic stopping calculations, you can check the following [[paper|https://e-reports-ext.llnl.gov/pdf/787261.pdf]].
