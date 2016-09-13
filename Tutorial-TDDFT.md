@@ -137,5 +137,26 @@ Now that we have our optimal time step, we can start the stopping calculation.
 
 We are going to make a small change to our previous dynamic, instead of using regular molecular dynamics for the ions we are going to use <tt>IMPULSIVE</tt>, this moves the ions without changing their velocities. Since electronic stopping is a very fast process we can neglect the loss of speed of the proton, or the movement of the ions of the material.
 
+Now, set the initial velocity to 0.5 a.u. in the direction x, and propagate for enough time for the proton to move along the whole unit cell. Save the output of Qball to a file, we will assume you call it <tt>log_0.5</tt>.
 
+The quantity we want to calculate is the stopping "power", it can be understood as the drag force that the proton feels as it moves through the material. We can directly obtain this force from the Qball output file. Since the output is XML we can write a parser routine using an XML library... 
 
+Or we can just use grep. The following grep command will extract the force from the output file and put into a file called "force_0.5"
+
+     grep -A 3 proton log_0.5 | grep force > force_0.5
+     
+Now go to a plotting tool and have a look at minus the force in the x direction as a function of time. This is the instantaneous stopping power. Why do you think there are oscillations in the force? 
+
+Now calculate the average stopping power. You can do this from the command line using the <tt>awk</tt> utility with the following command
+
+     awk '{ sum += $2; n++ } END { if (n > 0) print -sum / n; }' force_0.5
+
+Does the number you get looks reasonable? Compare it with the plot you just made.
+
+Now, we want to see how the electronic stopping changes with respect to the velocity of the particle. So repeat your calculations for larger velocities of up to 5 a.u., storing for each one the average stopping power. Note that faster particles require shorted simulation times.
+
+Plot the stopping power as a function of the velocity, what do you think is happening here?
+
+== Extras
+
+If you want to know more details about electronic stopping calculations, you can check the following [[paper|https://e-reports-ext.llnl.gov/pdf/787261.pdf]].
