@@ -1,6 +1,10 @@
 Authors: Xavier Andrade and Alfredo Correa
 
-In this tutorial you will learn how to do an Ehrenfest-TDDFT molecular-dynamics simulation with Qball. We will be doing a calculation of electronic stopping of a proton in Aluminum. This is the force that fast particule feels when entering a material.
+In this tutorial you will learn how to do an Ehrenfest-TDDFT molecular-dynamics simulation with Qball. 
+
+We will be simulating a particle, a proton in this case, entering a material, Aluminum. As the particle moves through the material, it feels a drag force. At low speed, this force is caused by the interaction with the ions of the material. At high speeds, however, the process is very fast and the force is caused by the interaction of the particle with the electrons of the material. This process is known as electronic stopping.
+
+In order to accurately simulate the interaction of the proton with the electrons, we need to use non-adiabatic dynamics where we allow the electrons to get excited. So in this example we will be using TDDFT to model the electrons.
 
 ## Ground state calculation
 
@@ -162,5 +166,7 @@ Plot the stopping power as a function of the velocity. Can you guess why the cur
 Have a look at the value of <tt>econst</tt> during your propagation. You will see that the energy is not conserved. Can you guess why? You can also get the electronic stopping from the slope of this curve.
 
 What would you expect to happen if you allow the proton to do several sweeps over the unit cell? Do the simulation with an initial velocity of 1.5 a.u. and let it run for a large number of steps.
+
+The parameters we use in this tutorial are not converged to make things run fast. If you want to make predictions you should properly converge the calculation with respect to the energy cutoff, supercell size. You might also need to include semicore states in your pseudopotentials.
 
 If you want to know more details about electronic stopping calculations, you can check the following [[paper|https://e-reports-ext.llnl.gov/pdf/787261.pdf]].
