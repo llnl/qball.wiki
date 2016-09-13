@@ -157,7 +157,7 @@ Now, we want to see how the electronic stopping changes with respect to the velo
 
 Plot the stopping power as a function of the velocity. Can you guess why the curve has that shape? What is the location of the maximum?
 
-== Extras
+## Extras
 
 Have a look at the value of <tt>econst</tt> during your propagation. You will see that the energy is not conserved. Can you guess why? You can also get the electronic stopping from the slope of this curve.
 
