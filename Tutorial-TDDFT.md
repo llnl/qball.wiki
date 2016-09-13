@@ -157,7 +157,7 @@ Now calculate the average stopping power. You can do this from the command line 
 
 Does the number you get looks reasonable? Compare it with the plot you just made.
 
-Now, we want to see how the electronic stopping changes with respect to the velocity of the particle. So repeat your calculations for larger velocities, I suggest you to do calculations values 1, 1.5, 2, 3, 4, and 5 a.u., storing for each one the average stopping power. You can also consider that for 0 velocity the stopping power is 0. Note that you have to adjust the simulation time for each velocity, so in each case the particle travels through the unit cell once.
+Now, we want to see how the electronic stopping changes with respect to the velocity of the particle. So repeat your calculations for larger velocities, I suggest you to do calculations for the values 1, 1.5, 2, 3, 4, and 5 a.u.. You can also consider that for 0 velocity the stopping power is 0. Note that you have to adjust the simulation time for each velocity, so in each case the particle travels through the unit cell once.
 
 Plot the stopping power as a function of the velocity. Can you guess why the curve has that shape? What is the location of the maximum?
 
