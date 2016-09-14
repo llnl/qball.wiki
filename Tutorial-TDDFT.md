@@ -139,7 +139,7 @@ The maximum time-step depends on the cutoff that you are using in your calculati
 
 Now that we have our optimal time step, we can start the electronic stopping calculation. 
 
-We are going to make a small change to our previous dynamic, instead of using regular molecular dynamics for the ions we are going to use <tt>IMPULSIVE</tt>, this fors the ions to move without changing their velocities. Since electronic stopping is a very fast process we can neglect the loss of speed of the proton, or the movement of the ions of the material.
+We are going to make a small change to our previous dynamic, instead of using regular molecular dynamics for the ions we are going to use <tt>IMPULSIVE</tt>, this forces the ions to move without changing their velocities. Since electronic stopping is a very fast process we can neglect the loss of speed of the proton, or the movement of the ions of the material.
 
 Now, set the initial velocity to 0.5 a.u. in the direction x, and propagate for enough time for the proton to move along the whole unit cell. Save the output of Qball to a file, we will assume you call it <tt>log_0.5</tt>.
 
