@@ -24,7 +24,7 @@ First, we generate a file with the coordinates of an aluminum supercell with 32 
      atom   Al10  aluminum   3.826500   -3.826500    0.000000
      atom   Al11  aluminum   3.826500   -7.653000    3.826500
      atom   Al12  aluminum   0.000000   -3.826500    3.826500
-     atom   Al13  aluminum   0.000000    0.000000   -7.653000
+     atom   Al13  aluminum   0.000000    0.0000stopping00   -7.653000
      atom   Al14  aluminum   3.826500    3.826500   -7.653000
      atom   Al15  aluminum   3.826500    0.000000   -3.826500
      atom   Al16  aluminum   0.000000    3.826500   -3.826500
@@ -137,7 +137,7 @@ The maximum time-step depends on the cutoff that you are using in your calculati
 
 ## Electronic stopping
 
-Now that we have our optimal time step, we can start the stopping calculation. 
+Now that we have our optimal time step, we can start the electronic stopping calculation. 
 
 We are going to make a small change to our previous dynamic, instead of using regular molecular dynamics for the ions we are going to use <tt>IMPULSIVE</tt>, this fors the ions to move without changing their velocities. Since electronic stopping is a very fast process we can neglect the loss of speed of the proton, or the movement of the ions of the material.
 
