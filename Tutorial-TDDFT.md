@@ -90,7 +90,7 @@ This will generate an file in the Qball input format, that we can load from othe
 
 This command saves several files, one per state, in the <tt>restart/</tt> directory.
 
-You can now go ahead and tell Qball to execute the newly created input file. Carefully check the output for things that might have gone wrong, Qball tends to keep going even when something failed (we are working to change that).
+You can now go ahead and tell Qball to execute the newly created input file. Carefully check the output for things that might have gone wrong, Qball tends to keep going even when something failed (we are working to change that,  meanwhile <tt>grep qball -A 1</tt> can help spotting warning messages).
 
 After the run is successful, I recommend you to have a look to the <tt>md.sys</tt> to see what it is saved there.
 
@@ -112,7 +112,7 @@ If you had a look at the <tt>md.sys</tt> you probably noticed that after the pos
 
 to our input file. Of course, we could have set the velocity when we added the proton while setting up the ground state calculation. However, using <tt>set_velocity</tt> is more convenient since we can change the velocity without having to redo the ground state calculation (that does not depend on the ionic velocities in any case).
 
-Now we need to tell Qball how to propagate the electrons and the ions. For the electrons, we set the variable <tt>wf_dyn</tt>. In real-time TDDFT this variable selects the propagator we want to use. In this case we want the enforced time-reversal symmetry propagator, so we set it to <tt>ETRS</tt> (fourth-order Runge-Kutta, <tt>FORK</tt>, is another reasonable alternative). For the ions the variable us called <tt>atoms_dyn</tt>. If we want to do molecular dynamics we set it to <tt>MD</tt>.
+Now we need to tell Qball how to propagate the electrons and the ions. For the electrons, we set the variable <tt>wf_dyn</tt>. In real-time TDDFT this variable selects the propagator we want to use. In this case we want the enforced time-reversal symmetry propagator, so we set it to <tt>ETRS</tt> (fourth-order Runge-Kutta, <tt>FORK</tt>, is another reasonable alternative). For the ions the variable us called <tt>atoms_dyn</tt>. For example, if we want to do molecular dynamics we set it to <tt>MD</tt>.
 
 Finally, we need to set time-step for the time integration. In Qball this is controlled by two variables, <tt>dt</tt> for the ions, and <tt>TD_dt</tt> for the electrons. Both must have the same value. We need to do some work to find the optimum value for the time-step, we will do this in the next step, for the moment set it to <tt>0.1</tt>.
 
@@ -139,7 +139,7 @@ The maximum time-step depends on the cutoff that you are using in your calculati
 
 Now that we have our optimal time step, we can start the stopping calculation. 
 
-We are going to make a small change to our previous dynamic, instead of using regular molecular dynamics for the ions we are going to use <tt>IMPULSIVE</tt>, this moves the ions without changing their velocities. Since electronic stopping is a very fast process we can neglect the loss of speed of the proton, or the movement of the ions of the material.
+We are going to make a small change to our previous dynamic, instead of using regular molecular dynamics for the ions we are going to use <tt>IMPULSIVE</tt>, this fors the ions to move without changing their velocities. Since electronic stopping is a very fast process we can neglect the loss of speed of the proton, or the movement of the ions of the material.
 
 Now, set the initial velocity to 0.5 a.u. in the direction x, and propagate for enough time for the proton to move along the whole unit cell. Save the output of Qball to a file, we will assume you call it <tt>log_0.5</tt>.
 
@@ -155,11 +155,11 @@ Now calculate the average stopping power. You can do this from the command line 
 
      awk '{ sum += $2; n++ } END { if (n > 0) print -sum / n; }' force_0.5
 
-Does the number you get looks reasonable? Compare it with the plot you just made.
+Does the number you get looks reasonable? What is the sign of the force? Compare it with the plot you just made.
 
 Now, we want to see how the electronic stopping changes with respect to the velocity of the particle. So repeat your calculations for larger velocities, I suggest you to do calculations for the values 1, 1.5, 2, 3, 4, and 5 a.u.. You can also consider that for 0 velocity the stopping power is 0. Note that you have to adjust the simulation time for each velocity, so in each case the particle travels through the unit cell once.
 
-Plot the stopping power as a function of the velocity. Can you guess why the curve has that shape? What is the location of the maximum?
+Plot the stopping power as a function of the velocity. What is the location of the maximum? Can you guess why the curve has that shape?
 
 ## Extras
 
