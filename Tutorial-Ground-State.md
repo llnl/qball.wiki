@@ -2,7 +2,7 @@ Author: Xavier Andrade
 
 ## Qball commands
 
-Qball input is based on commands that are executed in the sequence they appear on the input files. If Qball encounters an unknown command in the input file, it assumes it is the name of an input file that contains commands to execute. 
+Qball input is based on commands that are executed in the sequence they appear in the input files. If Qball encounters an unknown command in the input file, it assumes that command is the name of an input file that contains additional commands to execute. 
 
 Some input is controlled by variables. The values of these variables can be defined by the <tt>set</tt> command. You can find a summary of the commands and variables [[here|Input commands]].
 
@@ -28,7 +28,7 @@ Now we need to add the actual atoms using the <tt>atom</tt> command
 
      atom H1 hydrogen 0.0 0.0 0.0
 
-The first argument is a unique name for the atom. The second argument is the name of the species, declared previously using <tt>species</tt>. The next three numbers are the position of the atom in the cell. The value is in atomic units (Bohr).
+The first argument is a unique name for the atom. The second argument is the name of the species, declared previously using <tt>species</tt>. The next three numbers give the position of the atom in the cell. The values are in atomic units (Bohr).
 
 Optionally, you can add the velocity of the atom as another three numbers (in atomic units, Bohr*hbar/Hartree).
 
