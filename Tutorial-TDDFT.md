@@ -59,7 +59,7 @@ Then we load the atoms of the aluminum supercell, simply by adding the name of t
 
 Now we need to add the proton to the system. First you will need a pseudopotential for hydrogen, which you can find [[here|https://raw.githubusercontent.com/LLNL/qball/master/examples/tutorial/pseudos/H.xml]]. Place the proton at coordinates <tt>0.00000 1.91325 1.91325</tt> using the <tt>atom</tt> command. To add an atom without electrons we have to append a <tt>+</tt> sign to the name of the atom, for example call it <tt>"+proton"</tt>.
 
-Now add the standard commands to perform a ground state calculation, using an energy cutoff of 30 Rydberg, a preconditioner cutoff of 4 Rydberg, and a threshold of 1e-6 for 5 steps. If you don't know how to set the necessary variables, we recommend you to have a look the [[ground state tutorial|Tutorial Ground State]].
+Now add the standard commands to perform a ground state calculation, using an energy cutoff of 30 Rydberg, a preconditioner cutoff of 4 Rydberg, and a threshold of 1e-6 for 5 steps. If you don't know how to set the necessary variables, we recommend you have a look the [[ground state tutorial|Tutorial Ground State]].
 
 Since the system is metallic we have to adjust a few parameters. First, we will use the PSDA diagonalizer (<tt>wf_dyn</tt> variable). We need to add some empty states with
 
