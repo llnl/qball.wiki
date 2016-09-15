@@ -14,13 +14,13 @@
 <td>The species command associates a species name with a given pseudopotential file.&nbsp;</td></tr>
 <tr>
 <td>atom [atom name] [species name] [position vector] [velocity vector (optional)]</td>
-<td>The atom command defines a specific atom with a unique atom name, associates it with a pseudopotential defined by the species command and gives the position (in a.u.).&nbsp; The velocity can also be specified with three additional arguments.&nbsp;</td></tr>
+<td>The atom command defines a specific instance of a particular species (predefined with the species command) with a unique atom name, and position (in a.u.).&nbsp; The velocity can also be specified in units of Bohr*hbar/Hartree with three additional arguments.&nbsp;</td></tr>
 <tr>
 <td>set nrowmax [value]</td>
 <td>The nrowmax variable defines the shape of the 2D MPI task distribution, which can significantly affect the performance and time to solution.&nbsp; The optimal value can depend on many factors, including number of atoms, type of pseudopotentials and number of MPI tasks, so it is often worth running several short test runs with different values.&nbsp; A good starting point is a large fraction of the total number of MPI tasks, e.g. 1/4 or 1/8.&nbsp; The default value is 32.</td></tr>
 <tr>
 <td>set ecut [value (Ry)]</td>
-<td>The wavefunction basis is defined by the value of the ecut variable, given in Rydbergs.</td></tr>
+<td>The ecut variable defines the wavefunction basis and is given in Rydbergs.</td></tr>
 <tr>
 <td colspan="1">set xc [exchange-correlation functional]</td>
 <td colspan="1">
@@ -33,7 +33,7 @@
 <li>PBErev:</li></ul></td></tr>
 <tr>
 <td colspan="1">set spin [delta spin]</td>
-<td colspan="1">The spin variable enables a spin-polarized calculation in which up electrons and down electrons are represented separately.&nbsp; This doubles the computational cost of the calculation, but should scale perfectly due to the weak coupling between the two spin channels so doubling the number of compute cores should result in the same time to solution as the spin unpolarized case.&nbsp; delta_spin = 1.0 corresponds to promoting one electron from the down channel to the up channel.&nbsp; delta_spin = 0.0 should give identical results to the unpolarized case.</td></tr>
+<td colspan="1">The spin variable enables a spin-polarized calculation in which up electrons and down electrons are represented separately.&nbsp; This doubles the computational cost of the calculation, but should scale perfectly due to the weak coupling between the two spin channels. Therefore doubling the number of cores should give the spin polarized case the same time to solution as the spin unpolarized case.&nbsp; delta_spin = 1.0 corresponds to promoting one electron from the down channel to the up channel.&nbsp; delta_spin = 0.0 should give identical results to the unpolarized case.</td></tr>
 <tr>
 <td>set wf_dyn [method name]</td>
 <td>
