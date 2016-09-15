@@ -74,7 +74,7 @@ Once executed, qball will print a lot of output to the terminal. This output is 
 
 Let's have a look at the output, for this is convenient that you redirect the output to a file, like this
 
-     qball h.qbi > out.log
+     qball hydrogen.i > out.log
 
 Now read the file using <tt>less out.log</tt> or your favorite text file reader.
 
