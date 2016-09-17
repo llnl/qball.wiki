@@ -92,7 +92,7 @@ This command saves several files, one per state, in the <tt>restart/</tt> direct
 
 You can now go ahead and tell Qball to execute the newly created input file. Carefully check the output for things that might have gone wrong. Qball tends to keep going even when something failed (we are working to change that,  meanwhile <tt>grep qball -A 1</tt> can help spotting warning messages).
 
-After the run is successful, I recommend you have a look at <tt>md.sys</tt> to see what it is saved there.
+After the run is successful, I recommend you have a look at <tt>md.sys</tt> to see what is saved there.
 
 ## Setting up the real-time calculation
 
