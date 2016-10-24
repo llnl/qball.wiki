@@ -2,4 +2,4 @@
 
 # [[Tutorial TDDFT | TDDFT ]]: This tutorial will teach how to do real-time TDDFT simulations to calculate electronic stopping.
 
-# [[Tutorial Geometry Optimization | Geometry Optimization ]]: This tutorial will teach you how to find the equilibrium lattice parameter in a cubic material.
+# [[Tutorial kpoint convergence testing | kpoint convergence testing ]]: This tutorial will teach you how to converge your calculations with respect to the kpoint mesh used.
