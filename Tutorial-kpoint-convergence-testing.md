@@ -1,6 +1,11 @@
 Author: Jane E. Herriman
 
 ## Appendix
+
+### Defining the system
+
+
+
 ### Kpoint meshes
 
 Below are provided lists of coordinates that define equipartitioned meshes in reciprocal space for a primitive cell of zinc blende GaAs. Each coordinate comes with an associated weight.
