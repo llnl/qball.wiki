@@ -1,5 +1,7 @@
 Author: Jane E. Herriman
 
-# Method 1: Find equilibrium lattice parameter
+In this tutorial
 
-# Method 2: Find equilibrium lattice parameter
+## Method 1: Find equilibrium lattice parameter
+
+## Method 2: Find equilibrium lattice parameter
