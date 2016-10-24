@@ -4,7 +4,21 @@ Author: Jane E. Herriman
 
 ### Defining the system
 
+We will be using a primitive cell of GaAs in this tutorial. The commands below provide information about this system, such as the geometry of a GaAs primitive cell, and should be included in your input file.
 
+You will want to define the lattice vectors of your cell. Recall that units are in Bohr radii (a.u.).
+
+     set cell 0.00000 3.30000 3.30000 3.30000 0.00000 3.30000 3.30000 3.30000 0.0000
+
+Next, define the atomic species present in your cell -- create an association between an xml file containing all information that describes this particular species (including pseudopotential information) and an alias for the species.
+
+     species Gallium Ga_HSCV_PBE-1.0.xml
+     species Arsenic As_HSCV_PBE-1.0.xml
+
+Define the atoms in the unit cell and their positions (in a.u.).
+
+     atom Ga1 Gallium 0.0000 0.0000 0.0000
+     atom As1 Arsenic 1.6500 1.6500 1.6500
 
 ### Kpoint meshes
 
