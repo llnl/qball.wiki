@@ -4,9 +4,7 @@ Author: Jane E. Herriman
 
 In this tutorial, we will see how to do kpoint convergence testing. The densities of kpoints along each reciprocal space basis vector should be equivalent, or approximately equivalent. For example, let's say we 
 
-\begin{equation}
-x == y
-\end{equation}
+*E = mc<sup>2</sup>*
 
 ## Creating the input file
 
