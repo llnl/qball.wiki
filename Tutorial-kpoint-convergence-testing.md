@@ -10,8 +10,8 @@ You will want to define the lattice vectors of your cell. Recall that units are 
 
      set cell 0.00000 3.30000 3.30000 3.30000 0.00000 3.30000 3.30000 3.30000 0.0000
 
-Next, define the atomic species present in your cell -- create an association between an xml file containing all information that describes this particular species (including pseudopotential information) and an alias for the species. The xml files listed below can be found [NOT here]
-(https://raw.githubusercontent.com/LLNL/qball/master/examples/tutorial/pseudos/As_HSCV_PBE-1.0.xml) and [NOT here](https://raw.githubusercontent.com/LLNL/qball/master/examples/sih4/H_PBE.xml).
+Next, define the atomic species present in your cell -- create an association between an xml file containing all information that describes this particular species (including pseudopotential information) and an alias for the species. The xml files listed below can be found [here]
+(https://raw.githubusercontent.com/LLNL/qball/master/examples/tutorial/pseudos/As_HSCV_PBE-1.0.xml) and [here](https://raw.githubusercontent.com/LLNL/qball/master/examples/tutorial/pseudos/Ga_HSCV_PBE-1.0.xml).
 
      species Gallium Ga_HSCV_PBE-1.0.xml
      species Arsenic As_HSCV_PBE-1.0.xml
