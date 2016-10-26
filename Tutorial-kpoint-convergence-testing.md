@@ -2,7 +2,7 @@ Author: Jane E. Herriman
 
 ## Goal of this tutorial
 
-In this tutorial, we will see how to do kpoint convergence testing. The densities of kpoints along each reciprocal space basis vector should be equivalent, or approximately equivalent. For example, let's say the basis vectors that can be used to describe our lattice are a1&#8407
+In this tutorial, we will see how to do kpoint convergence testing. The densities of kpoints along each reciprocal space basis vector should be equivalent, or approximately equivalent. For example, let's say the basis vectors that can be used to describe our lattice are *a1&#8407*
 
 ## Creating the input file
 
