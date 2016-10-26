@@ -1,6 +1,13 @@
 Author: Jane E. Herriman
 
-## Appendix
+## Goal of this tutorial
+
+In this tutorial, we will see how to do kpoint convergence testing. The densities of kpoints along each reciprocal space basis vector should be equivalent, or approximately equivalent. For example, let's say we 
+
+![equation](http://www.sciweavers.org/tex2img.php?eq=1%2Bsin%28mc%5E2%29&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=)
+
+
+## Creating the input file
 
 ### Defining the system
 
@@ -20,6 +27,9 @@ Define the atoms in the unit cell and their positions (in a.u.).
 
      atom Ga1 Gallium 0.0000 0.0000 0.0000
      atom As1 Arsenic 1.6500 1.6500 1.6500
+
+
+## Appendix
 
 ### Kpoint meshes
 
