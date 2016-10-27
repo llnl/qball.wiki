@@ -11,7 +11,7 @@ The densities of kpoints along each reciprocal space basis vector should be equi
 How should our mesh of kpoints change for a lower symmetry lattice, i.e. one that is non-cubic? Let's call the basis vectors used to describe our lattice are <b><i>a</i></b>, <b><i>b</i></b>, and <b><i>c</i></b>. In reciprocal space, the lengths of the corresponding vectors are |<sup>1</sup>&frasl;<sub><b><i>a</i></b></sub>|, |<sup>1</sup>&frasl;<sub><b><i>b</i></b></sub>|, and |<sup>1</sup>&frasl;<sub><b><i>c</i></b></sub>|. To ensure equal densities of kpoints along each reciprocal space basis vector, we want to choose a (U x V x W) mesh in reciprocal space such that |<sup>U</sup>&frasl;<sub><b><i>a</i></b></sub>| == |<sup>V</sup>&frasl;<sub><b><i>b</i></b></sub>| == |<sup>W</sup>&frasl;<sub><b><i>c</i></b></sub>|. 
 
 Here's a quick example:
-Let's say we're working with a unit cell of an orthorhombic lattice. In this particular orthorhombic lattice, <b><i>b</i></b> == <b><i>c</i></b> == <b><i>2a</i></b>. Substituting into one of the equations above, |<sup>U</sup>&frasl;<sub><b><i>a</i></b></sub>| == |<sup>V</sup>&frasl;<sub><b><i>2a</i></b></sub>| == |<sup>W</sup>&frasl;<sub><b><i>2a</i></b></sub>|. 
+Let's say we're working with a unit cell of an orthorhombic lattice. In this particular orthorhombic lattice, <b><i>b</i></b> == <b><i>c</i></b> == <b><i>2a</i></b>. Substituting into one of the equations above, |<sup>U</sup>&frasl;<sub><b><i>a</i></b></sub>| == |<sup>V</sup>&frasl;<sub><b><i>2a</i></b></sub>| == |<sup>W</sup>&frasl;<sub><b><i>2a</i></b></sub>|. This means that 2U == V == W.
 
 
 
