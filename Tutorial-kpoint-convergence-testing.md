@@ -8,7 +8,7 @@ In this tutorial, we will see how to do kpoint convergence testing.
 
 The densities of kpoints along each reciprocal space basis vector should be equivalent, or approximately equivalent. When working with a cubic lattice, this is relatively straight-forward: we can simply use an equipartitioned (N x N x N) mesh in reciprocal space.
 
-How should our mesh of kpoints change for a lower symmetry lattice, i.e. one that is non-cubic? Let's say the basis vectors that can be used to describe our lattice are <b><i>a</i></b>, <b><i>b</i></b>, and <b><i>c</i></b>. In reciprocal space, the lengths of the corresponding vectors are |<sup>1</sup>&frasl;<sub><b><i>a</i></b></sub>|, |<sup>1</sup>&frasl;<sub><b><i>b</i></b></sub>|, and |<sup>1</sup>&frasl;<sub><b><i>c</i></b></sub>|.
+How should our mesh of kpoints change for a lower symmetry lattice, i.e. one that is non-cubic? Let's say the basis vectors that can be used to describe our lattice are <b><i>a</i></b>, <b><i>b</i></b>, and <b><i>c</i></b>. In reciprocal space, the lengths of the corresponding vectors are |<sup>1</sup>&frasl;<sub><b><i>a</i></b></sub>|, |<sup>1</sup>&frasl;<sub><b><i>b</i></b></sub>|, and |<sup>1</sup>&frasl;<sub><b><i>c</i></b></sub>|. Now we want to choose a (U x V x W) mesh in reciprocal space such that |<sup>U</sup>&frasl;<sub><b><i>a</i></b></sub>| == |<sup>V</sup>&frasl;<sub><b><i>b</i></b></sub>| == |<sup>W</sup>&frasl;<sub><b><i>c</i></b></sub>|.
 
 ## Creating the input file
 
