@@ -4,17 +4,6 @@ Author: Jane E. Herriman
 
 In this tutorial, we will see how to do kpoint convergence testing. 
 
-## Some notes about kpoints
-
-The densities of kpoints along each reciprocal space basis vector should be equivalent, or approximately equivalent. When working with a cubic lattice, this is relatively straight-forward: we can simply use an equipartitioned (N x N x N) mesh in reciprocal space.
-
-How should our mesh of kpoints change for a lower symmetry lattice, i.e. one that is non-cubic? Let's call the basis vectors used to describe our lattice are <b><i>a</i></b>, <b><i>b</i></b>, and <b><i>c</i></b>. In reciprocal space, the lengths of the corresponding vectors are |<sup>1</sup>&frasl;<sub><b><i>a</i></b></sub>|, |<sup>1</sup>&frasl;<sub><b><i>b</i></b></sub>|, and |<sup>1</sup>&frasl;<sub><b><i>c</i></b></sub>|. To ensure equal densities of kpoints along each reciprocal space basis vector, we want to choose a (U x V x W) mesh in reciprocal space such that |<sup>U</sup>&frasl;<sub><b><i>a</i></b></sub>| == |<sup>V</sup>&frasl;<sub><b><i>b</i></b></sub>| == |<sup>W</sup>&frasl;<sub><b><i>c</i></b></sub>|. 
-
-Here's a quick example:
-Let's say we're working with a unit cell of an orthorhombic lattice. In this particular orthorhombic lattice, <b><i>b</i></b> == <b><i>c</i></b> == <b><i>2a</i></b>. Substituting into one of the equations above, |<sup>U</sup>&frasl;<sub><b><i>a</i></b></sub>| == |<sup>V</sup>&frasl;<sub><b><i>2a</i></b></sub>| == |<sup>W</sup>&frasl;<sub><b><i>2a</i></b></sub>|. This means that 2U == V == W. You'll therefore want to use reciprocal space meshes of the form (U x 2U x 2U) for this system.
-
-This should by no means be taken as an introduction to reciprocal/fourier space. If you're unfamiliar with the above concepts, you may want to check out an introductory text in solid state physics such as [Kittel](https://www.amazon.com/Introduction-Solid-Physics-Charles-Kittel/dp/047141526X/ref=sr_1_1?s=books&ie=UTF8&qid=1477527221&sr=1-1&keywords=kittel+solid+state+physics).
-
 ## Creating the input file
 
 ### Defining the system
@@ -193,3 +182,14 @@ Coordinates for a 7x7 mesh:
      kpoint -0.142857  -0.142857   0.000000  0.017493
      kpoint -0.142857   0.000000   0.000000  0.011662
      kpoint  0.000000   0.000000   0.000000  0.002915
+
+### Some notes about kpoints
+
+The densities of kpoints along each reciprocal space basis vector should be equivalent, or approximately equivalent. When working with a cubic lattice, this is relatively straight-forward: we can simply use an equipartitioned (N x N x N) mesh in reciprocal space.
+
+How should our mesh of kpoints change for a lower symmetry lattice, i.e. one that is non-cubic? Let's call the basis vectors used to describe our lattice are <b><i>a</i></b>, <b><i>b</i></b>, and <b><i>c</i></b>. In reciprocal space, the lengths of the corresponding vectors are |<sup>1</sup>&frasl;<sub><b><i>a</i></b></sub>|, |<sup>1</sup>&frasl;<sub><b><i>b</i></b></sub>|, and |<sup>1</sup>&frasl;<sub><b><i>c</i></b></sub>|. To ensure equal densities of kpoints along each reciprocal space basis vector, we want to choose a (U x V x W) mesh in reciprocal space such that |<sup>U</sup>&frasl;<sub><b><i>a</i></b></sub>| == |<sup>V</sup>&frasl;<sub><b><i>b</i></b></sub>| == |<sup>W</sup>&frasl;<sub><b><i>c</i></b></sub>|. 
+
+Here's a quick example:
+Let's say we're working with a unit cell of an orthorhombic lattice. In this particular orthorhombic lattice, <b><i>b</i></b> == <b><i>c</i></b> == <b><i>2a</i></b>. Substituting into one of the equations above, |<sup>U</sup>&frasl;<sub><b><i>a</i></b></sub>| == |<sup>V</sup>&frasl;<sub><b><i>2a</i></b></sub>| == |<sup>W</sup>&frasl;<sub><b><i>2a</i></b></sub>|. This means that 2U == V == W. You'll therefore want to use reciprocal space meshes of the form (U x 2U x 2U) for this system.
+
+This should by no means be taken as an introduction to reciprocal/fourier space. If you're unfamiliar with the above concepts, you may want to check out an introductory text in solid state physics such as [Kittel](https://www.amazon.com/Introduction-Solid-Physics-Charles-Kittel/dp/047141526X/ref=sr_1_1?s=books&ie=UTF8&qid=1477527221&sr=1-1&keywords=kittel+solid+state+physics).
