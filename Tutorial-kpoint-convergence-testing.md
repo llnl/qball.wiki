@@ -13,7 +13,7 @@ How should our mesh of kpoints change for a lower symmetry lattice, i.e. one tha
 Here's a quick example:
 Let's say we're working with a unit cell of an orthorhombic lattice. In this particular orthorhombic lattice, <b><i>b</i></b> == <b><i>c</i></b> == <b><i>2a</i></b>. Substituting into one of the equations above, |<sup>U</sup>&frasl;<sub><b><i>a</i></b></sub>| == |<sup>V</sup>&frasl;<sub><b><i>2a</i></b></sub>| == |<sup>W</sup>&frasl;<sub><b><i>2a</i></b></sub>|. This means that 2U == V == W. You'll therefore want to use reciprocal space meshes of the form (U x 2U x 2U) for this system.
 
-This should by no means be taken as an introduction to reciprocal/fourier space. If you're unfamiliar with the above concepts, you may want to check out an introductory text in solid state physics such as [Kittel](https://www.amazon.com/Introduction-Solid-Physics-Charles-Kittel/dp/047141526Xl).
+This should by no means be taken as an introduction to reciprocal/fourier space. If you're unfamiliar with the above concepts, you may want to check out an introductory text in solid state physics such as [Kittel](https://www.amazon.com/Introduction-Solid-Physics-Charles-Kittel/dp/047141526X/ref=sr_1_1?s=books&ie=UTF8&qid=1477527221&sr=1-1&keywords=kittel+solid+state+physics).
 
 ## Creating the input file
 
