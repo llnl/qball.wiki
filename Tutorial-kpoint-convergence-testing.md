@@ -10,10 +10,7 @@ We've pre-generated some equipartitioned kpoint meshes for you to work with. You
 
 ## Creating the input file
 
-Create an empty text file to use as your input file. We suggest you call it `GaAs.i`
-
-
-
+Create an empty text file to use as your input file. We suggest you call it `GaAs.i`. Add the variables/commands discussed in the next two sections to this input file.
 
 
 ### Defining the system
@@ -35,8 +32,33 @@ Define the atoms in the unit cell and their positions (in a.u.).
      atom Ga1 Gallium 0.0000 0.0000 0.0000
      atom As1 Arsenic 1.6500 1.6500 1.6500
 
-### Other important parameters
+### Other important parameters to set
 
+Make sure to set variables discussed in the ground state tutorial, namely `ecut`, `ecutprec`, `wf_dyn`, and `threshold_scf`. Try using values for `ecut` and `ecutprec` of 45.0 and 8.0 Rydberg, respectively.
+
+### Adding kpoints to the input file
+
+To do kpoint convergence testing, you'll have to run several calculations, each using a different mesh on which kpoints are defined. For each run, you'll want to set the total number of kpoints in your input file via `set nkpoints`. Note that this is the number of irreducible kpoints; for example, a 2x2x2 mesh has 8 points, but only 4 irreducible kpoints by symmetry. Next, you will have to define the coordinates and weight for each kpoint with the `kpoint` command. You can copy the commands necessary to set up a (N x N x N) kpoint mesh for N between 1 and 7 into your input file from the Appendix below.
+
+### Commands to run the input file
+
+Finally, you'll want to add the `randomize_wf` and `run` commands to the end of your input file. You may want to set the maximum number of self-consistent iterations to a few hundred, e.g. `run 0 400`.
+
+## Running qball and gathering results
+
+After setting up your input file and adding the requisite `*.xml` files to your working directory, you should be ready to run qball. You want to catch the output in some output file, e.g. `GaAs.out` via
+
+     qball GaAs.i > GaAs.out
+
+assuming `qball` is the path to your qball binary and that your input file is named `GaAs.i`. Once this calculation is complete, search for the last value of `etotal` printed to your output file via
+
+     grep "<etotal>" GaAs.out | tail -1
+
+Make a note of this value for the total energy and the kpoint mesh that you used to generate this value. Run similar versions of this calculation with different kpoint meshes and record the resulting values of the total energies.
+
+When you have run several calculations with different kpoint meshes, plot the energy of the GaAs unit cell as a function of the number of kpoints used. Using kpoint (NxNxN) kpoint meshes for N between 1 and 10, we got the following results ![Kpoint-convergence-plot](https://github.com/LLNL/qball/blob/master/examples/tutorial/images/kpoint_convergence.png) and ![Kpoint-convergence-plot-zoomed](https://github.com/LLNL/qball/blob/master/examples/tutorial/images/kpoint_convergence_zoom.png).
+
+You can see from the images linked above that for equipartitioned kpoint meshes with more than perhaps 27 kpoints (a 3x3x3 mesh), the energy of the GaAs unit cell seems to oscillate. The amplitude of the oscillations should increase with the number of kpoints used. The number of kpoints that you use should therefore be determined by your application and the accuracy required.
 
 
 ## Appendix
@@ -45,27 +67,31 @@ Define the atoms in the unit cell and their positions (in a.u.).
 
 Below are provided lists of coordinates that define equipartitioned meshes in reciprocal space for a primitive cell of zinc blende GaAs. Each coordinate comes with an associated weight.
 
-Coordinates for a 1x1 mesh:
+Coordinates for a 1x1x1 mesh:
 
+     set nkpoints 1
      kpoint 0.00000000000 0.00000000000 0.00000000000 1.0000000000000
 
-Coordinates for a 2x2 mesh:
+Coordinates for a 2x2x2 mesh:
 
+     set nkpoints 4
      kpoint -0.250000  -0.250000  -0.250000  0.125000
      kpoint -0.250000  -0.250000   0.250000  0.375000
      kpoint -0.250000   0.250000   0.250000  0.375000
      kpoint  0.250000   0.250000   0.250000  0.125000
 
-Coordinates for a 3x3 mesh:
+Coordinates for a 3x3x3 mesh:
 
+     set nkpoints 5
      kpoint -0.333333  -0.333333  -0.333333  0.148148
      kpoint -0.333333  -0.333333   0.000000  0.222222
      kpoint -0.333333  -0.333333   0.333333  0.444444
      kpoint -0.333333   0.000000   0.000000  0.148148
      kpoint  0.000000   0.000000   0.000000  0.037037
 
-Coordinates for a 4x4 mesh:
+Coordinates for a 4x4x4 mesh:
 
+     set nkpoints 20
      kpoint -0.375000  -0.375000  -0.375000  0.015625
      kpoint -0.375000  -0.375000  -0.125000  0.046875
      kpoint -0.375000  -0.375000   0.125000  0.046875
@@ -87,8 +113,9 @@ Coordinates for a 4x4 mesh:
      kpoint  0.125000   0.375000   0.375000  0.046875
      kpoint  0.375000   0.375000   0.375000  0.015625
 
-Coordinates for a 5x5 mesh:
+Coordinates for a 5x5x5 mesh:
 
+     set nkpoints 14
      kpoint -0.400000  -0.400000  -0.400000  0.032000
      kpoint -0.400000  -0.400000  -0.200000  0.096000
      kpoint -0.400000  -0.400000   0.000000  0.048000
@@ -104,8 +131,9 @@ Coordinates for a 5x5 mesh:
      kpoint -0.200000   0.000000   0.000000  0.032000
      kpoint  0.000000   0.000000   0.000000  0.008000
 
-Coordinates for a 6x6 mesh:
+Coordinates for a 6x6x6 mesh:
 
+     set nkpoints 56
      kpoint -0.416667  -0.416667  -0.416667  0.004630
      kpoint -0.416667  -0.416667  -0.250000  0.013889
      kpoint -0.416667  -0.416667  -0.083333  0.013889
@@ -163,8 +191,9 @@ Coordinates for a 6x6 mesh:
      kpoint  0.250000   0.416667   0.416667  0.013889
      kpoint  0.416667   0.416667   0.416667  0.004630
 
-Coordinates for a 7x7 mesh:
+Coordinates for a 7x7x7 mesh:
 
+     set nkpoints 30
      kpoint -0.428571  -0.428571  -0.428571  0.011662
      kpoint -0.428571  -0.428571  -0.285714  0.034985
      kpoint -0.428571  -0.428571  -0.142857  0.034985
