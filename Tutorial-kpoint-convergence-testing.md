@@ -10,7 +10,7 @@ We've pre-generated some equipartitioned kpoint meshes for you to work with. You
 
 ## Creating the input file
 
-
+Create an empty text file to use as your input file. We suggest you call it `GaAs.i`
 
 
 
@@ -34,6 +34,9 @@ Define the atoms in the unit cell and their positions (in a.u.).
 
      atom Ga1 Gallium 0.0000 0.0000 0.0000
      atom As1 Arsenic 1.6500 1.6500 1.6500
+
+### Other important parameters
+
 
 
 ## Appendix
