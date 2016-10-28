@@ -82,7 +82,7 @@ First qball will print some information about the version and the system it is r
 
      <!-- [qball] set cell 15 0 0 0 15 0 0 0 15 -->
 
-Note that qball prints <tt><!--- ---></tt> around the output. This syntax defines a line as an XML comment, so that XML parsers don't get confused by it.
+Note that qball prints <tt><!--- ---></tt>  `<!--- --->` around the output. This syntax defines a line as an XML comment, so that XML parsers don't get confused by it.
 
 After each command, qball will print certain output about what qball is doing regarding the execution of that command. Have a look at each command and its output. 
 
