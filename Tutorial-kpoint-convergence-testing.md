@@ -56,7 +56,7 @@ assuming `qball` is the path to your qball binary and that your input file is na
 
 Make a note of this value for the total energy and the kpoint mesh that you used to generate this value. Run similar versions of this calculation with different kpoint meshes and record the resulting values of the total energies.
 
-When you have run several calculations with different kpoint meshes, plot the energy of the GaAs unit cell as a function of the number of kpoints used. Using kpoint (NxNxN) kpoint meshes for N between 1 and 10, we got the following results ![Kpoint-convergence-plot](https://github.com/LLNL/qball/blob/master/examples/tutorial/images/kpoint_convergence.png) and ![Kpoint-convergence-plot-zoomed](https://github.com/LLNL/qball/blob/master/examples/tutorial/images/kpoint_convergence_zoom.png).
+When you have run several calculations with different kpoint meshes, plot the energy of the GaAs unit cell as a function of the number of kpoints used. Using kpoint (NxNxN) kpoint meshes for N between 1 and 10, we got the following plot: ![Kpoint-convergence-plot](https://github.com/LLNL/qball/blob/master/examples/tutorial/images/kpoint_convergence.png) but we can see a bit more if we zoom in: ![Kpoint-convergence-plot-zoomed](https://github.com/LLNL/qball/blob/master/examples/tutorial/images/kpoint_convergence_zoom.png).
 
 You can see from the images linked above that for equipartitioned kpoint meshes with more than perhaps 27 kpoints (a 3x3x3 mesh), the energy of the GaAs unit cell seems to oscillate. The amplitude of the oscillations should increase with the number of kpoints used. The number of kpoints that you use should therefore be determined by your application and the accuracy required.
 
