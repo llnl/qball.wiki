@@ -2,8 +2,8 @@
 <h2>Basic Commands</h2>
 <p>These commands are used to set the basic system details, such as atomic positions, pseudopotentials, and electronic wavefunction properties and convergence.</p>
 <table>
-<col width="800">
-<col width="1000">
+<col width="8">
+<col width="10">
 <tbody>
 <tr>
 <th>Command</th>
