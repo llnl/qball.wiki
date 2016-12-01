@@ -144,7 +144,11 @@ atom H1 hydrogen 0.0 0.0 0.0</pre>
 
 <tr>
 <td colspan="1">quit</td>
-<td colspan="1">The quit command exits the code.</td></tr></tbody></table>
+<td colspan="1">The quit command exits the code.
+</td></tr>
+</tbody>
+</table>
+
 <p>&nbsp;</p>
 <p>Example input file:&nbsp; carbon dimer</p><ac:structured-macro ac:name="code"><ac:parameter ac:name="title">c2.i</ac:parameter><ac:parameter ac:name="language">none</ac:parameter><ac:plain-text-body><![CDATA[set nrowmax 8
 set cell 12.0 0 0 0 12.0 0 0 0 12.0
@@ -161,6 +165,8 @@ run 0 700 4
 save -states wfsave/c2wf
 quit]]></ac:plain-text-body></ac:structured-macro>
 <p>&nbsp;</p>
+
+
 <h2>Additional Options</h2>
 <p>&nbsp;</p>
 <table>
