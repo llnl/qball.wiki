@@ -149,23 +149,6 @@ atom H1 hydrogen 0.0 0.0 0.0</pre>
 </tbody>
 </table>
 
-<p>&nbsp;</p>
-<p>Example input file:&nbsp; carbon dimer</p><ac:structured-macro ac:name="code"><ac:parameter ac:name="title">c2.i</ac:parameter><ac:parameter ac:name="language">none</ac:parameter><ac:plain-text-body><![CDATA[set nrowmax 8
-set cell 12.0 0 0 0 12.0 0 0 0 12.0
-species carbon C_HSCV_LDA-1.0.xml
-atom C1 carbon -1.2 0.0 0.0
-atom C2 carbon 1.2 0.0 0.0
-set ecut 60.0
-set xc LDA
-set nempty 4
-set fermi_temp 500.0
-set wf_dyn PSDA
-randomize_wf
-run 0 700 4
-save -states wfsave/c2wf
-quit]]></ac:plain-text-body></ac:structured-macro>
-<p>&nbsp;</p>
-
 
 <h2>Additional Options</h2>
 <p>&nbsp;</p>
@@ -174,15 +157,25 @@ quit]]></ac:plain-text-body></ac:structured-macro>
 <tr>
 <th>Command</th>
 <th>Description</th></tr>
+
 <tr>
 <td>set threshold_scf&nbsp;[energy threshold] [# of scf steps]<span class="confluence-link">&nbsp;</span></td>
-<td>The threshold_scf variable stops the simulation once the total energy changes by less than the threshold amount over the chosen number of scf steps.&nbsp; Typical values for wavefunction convergence are 1.0E-9 or 1.0E-10 and 10-20 scf steps.&nbsp; For MD, larger thresholds can be used, e.g. 1.0E-5 and 3-4 scf steps.</td></tr>
+<td>The threshold_scf variable stops the simulation once the total energy changes by less than the threshold amount over the chosen number of scf steps.&nbsp; Typical values for wavefunction convergence are 1.0E-9 or 1.0E-10 and 10-20 scf steps.&nbsp; For MD, larger thresholds can be used, e.g. 1.0E-5 and 3-4 scf steps.
+
+</td></tr>
+
+
 <tr>
 <td colspan="1">set iprint [# of scf steps]</td>
-<td colspan="1">The iprint variable controls how often the occupation and eigenvalues are printed to output when empty states are used.&nbsp; The default value is 1, i.e. printing occupation and eigenvalues after every scf iteration.</td></tr>
+<td colspan="1">The iprint variable controls how often the occupation and eigenvalues are printed to output when empty states are used.&nbsp; The default value is 1, i.e. printing occupation and eigenvalues after every scf iteration.
+</td></tr>
+
+
 <tr>
 <td>set run_timer [time] [unit]</td>
 <td>The run_timer variable sets a time limit on all subsequent run commands.&nbsp; Within a run command, if the code estimates that the current number of iterations will exceed the time limit, the number of iterations will be reduced to finish within the limit and no further run commands will be executed.&nbsp; Only one save command and one savesys command will be executed once the run_timer is exceeded, all subsequent save commands will be skipped.</td></tr>
+
+
 <tr>
 <td>set wf_diag [option]</td>
 <td>
@@ -193,9 +186,13 @@ quit]]></ac:plain-text-body></ac:structured-macro>
 <li>EIGVAL:&nbsp; subspace diagonalization is on, only eigenvalues are computed and printed.</li>
 <li>MLWF:&nbsp; Maximally-Localized Wannier Functions are computed.</li>
 <li>MLWFC:&nbsp; Only the centers of the maximally-localized Wannier functions are computed and printed.</li></ul></td></tr>
+
+
 <tr>
 <td>set ecutprec [value (Ry)]</td>
 <td>Defines the energy cutoff used by the preconditioner.&nbsp; Qbox uses a simple diagonal preconditioning matrix, where the diagonal terms are equal to the inverse kinetic energy of the corresponding plane wave.&nbsp; To avoid instability, it is often best to instead use a constant value for the lowest energy terms.&nbsp; The ecutprec variable defines the boundary below which preconditioning terms are replaced by a constant.&nbsp; Typical values are in the range of 4-8 Ry.</td></tr>
+
+
 <tr>
 <td colspan="1">set charge_mixing [option]</td>
 <td colspan="1">
@@ -208,21 +205,33 @@ quit]]></ac:plain-text-body></ac:structured-macro>
 <tr>
 <td>set charge_mix_coeff [value]</td>
 <td>Sets the mixing coefficient.&nbsp; Values should be between 0.0 and 1.0.&nbsp; The most conservative value is 1.0, the default value is 0.5.</td></tr>
+
+
 <tr>
 <td colspan="1">set charge_mix_rcut [value (a.u.)]</td>
 <td colspan="1">Sets the mixing cutoff.&nbsp; The default value is 10 a.u., smaller values are more conservative.</td></tr>
+
+
 <tr>
 <td>set charge_mix_ndim [value]</td>
 <td>Sets the dimension of the Anderson acceleration of charge mixing, i.e. the number of past density snapshots that are included in the mixed density.&nbsp; The default value is 3.</td></tr>
+
+
 <tr>
 <td>kpoint&nbsp;[kx] [ky] [kz] [weight]&nbsp;[coordinate system (optional)]</td>
 <td>The kpoint command defines all the k-points to be sampled over along with their associated weights.&nbsp; The default usage is to provide k-points in crystalline coordinates, e.g. fractions of reciprocal lattice vectors.&nbsp; However, if desired, one can provide k-points in Cartesian coordinates by adding the keyword &quot;cartesian&quot; after the weight.&nbsp; The user is expected to provide a sensible set of k-points:&nbsp; the code will not prevent you from running something mathematically incorrect or physically illogical.</td></tr>
+
+
 <tr>
 <td colspan="1">symmetry [s00 s01 s02 s10 s11 s12 s20 s21 s22]</td>
 <td colspan="1">The symmetry command defines the symmetry operators to apply to the charge density to correctly sample the full Brillouin zone from an irreducible set of k-point vectors.</td></tr>
+
+
 <tr>
 <td colspan="1">set nparallelkpts [value]</td>
 <td colspan="1">Sets the number of k-points to be done in parallel during the run.&nbsp; The number of MPI tasks should be divisible by nparallelkpts.&nbsp; If the number of tasks is a multiple of the total number of k-points, the best parallel efficiency will be achieved when nparallelkpts is equal to the number of k-points.&nbsp; Otherwise, one should choose a value that leaves a roughly equal number of k-points on each subset of tasks.&nbsp; For example, if one is running with 20 k-points on 64 tasks, setting nparallelkpts to 4 will result in five k-points on each group of 16 tasks.&nbsp; If nparallelkpts were set to 16 in this example, one would end up with 12 groups of four tasks which had only one k-point and four groups and four tasks which had two, resulting in significant load imbalance.</td></tr>
+
+
 <tr>
 <td colspan="1">set ecutden [value (Ry)]</td>
 <td colspan="1">Sets the cutoff of the charge density basis independently of the plane wave basis used for the orbitals.&nbsp; By default, the charge density basis cutoff is 4*ecut, but with ultrasoft pseudopotentials it may be necessary to increase the charge density cutoff beyond that to achieve convergence.</td></tr>
