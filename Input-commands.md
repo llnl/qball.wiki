@@ -49,6 +49,7 @@
 <li>SOTD:</li>
 <li>SORKTD:</li>
 <li>FORKTD:</li></ul>
+<li>ETRS:</li>
 <p>See <ac:link><ri:page ri:content-title="Tips for wavefunction convergence" /><ac:plain-text-link-body><![CDATA[the page on converging the wavefunction]]></ac:plain-text-link-body></ac:link> for further information on when and how to use the different algorithms.</p></td></tr>
 <tr>
 <td>set nempty [# of empty states]</td>
