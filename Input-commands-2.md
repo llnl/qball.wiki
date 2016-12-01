@@ -49,7 +49,11 @@ atom H1 hydrogen 0.0 0.0 0.0</pre>
 <td>The nrowmax variable defines the shape of the 2D MPI task distribution, which can significantly affect the performance and time to solution.&nbsp; The optimal value can depend on many factors, including number of atoms, type of pseudopotentials and number of MPI tasks, so it is often worth running several short test runs with different values.&nbsp; A good starting point is a large fraction of the total number of MPI tasks, e.g. 1/4 or 1/8.&nbsp; The default value is 32.</td></tr>
 <tr>
 <td>set ecut [value (Ry)]</td>
-<td>The ecut variable defines the wavefunction basis and is given in Rydbergs.</td></tr>
+<td>The ecut variable defines the wavefunction basis and is given in Rydbergs.
+
+</td></tr>
+
+
 <tr>
 <td colspan="1">set xc [exchange-correlation functional]</td>
 <td colspan="1">
@@ -59,10 +63,17 @@ atom H1 hydrogen 0.0 0.0 0.0</pre>
 <li>PBE:&nbsp; Perdew&ndash;Burke&ndash;Ernzerhof generalized gradient approximation functional.</li>
 <li>BLYP:</li>
 <li>PBEsol:</li>
-<li>PBErev:</li></ul></td></tr>
+<li>PBErev:</li></ul>
+
+</td></tr>
+
+
 <tr>
 <td colspan="1">set spin [delta spin]</td>
-<td colspan="1">The spin variable enables a spin-polarized calculation in which up electrons and down electrons are represented separately.&nbsp; This doubles the computational cost of the calculation, but should scale perfectly due to the weak coupling between the two spin channels. Therefore doubling the number of cores should give the spin polarized case the same time to solution as the spin unpolarized case.&nbsp; delta_spin = 1.0 corresponds to promoting one electron from the down channel to the up channel.&nbsp; delta_spin = 0.0 should give identical results to the unpolarized case.</td></tr>
+<td colspan="1">The spin variable enables a spin-polarized calculation in which up electrons and down electrons are represented separately.&nbsp; This doubles the computational cost of the calculation, but should scale perfectly due to the weak coupling between the two spin channels. Therefore doubling the number of cores should give the spin polarized case the same time to solution as the spin unpolarized case.&nbsp; delta_spin = 1.0 corresponds to promoting one electron from the down channel to the up channel.&nbsp; delta_spin = 0.0 should give identical results to the unpolarized case.
+</td></tr>
+
+
 <tr>
 <td>set wf_dyn [method name]</td>
 <td>
@@ -79,23 +90,42 @@ atom H1 hydrogen 0.0 0.0 0.0</pre>
 <li>SORKTD:</li>
 <li>FORKTD:</li></ul>
 <li>ETRS: test</li>
-<p>See <ac:link><ri:page ri:content-title="Tips for wavefunction convergence" /><ac:plain-text-link-body><![CDATA[the page on converging the wavefunction]]></ac:plain-text-link-body></ac:link> for further information on when and how to use the different algorithms.</p></td></tr>
+<p>See <ac:link><ri:page ri:content-title="Tips for wavefunction convergence" /><ac:plain-text-link-body><![CDATA[the page on converging the wavefunction]]></ac:plain-text-link-body></ac:link> for further information on when and how to use the different algorithms.</p>
+</td></tr>
+
+
 <tr>
 <td>set nempty [# of empty states]</td>
-<td>The nempty variable sets the number of unoccupied states.&nbsp; The default value is zero, i.e. only occupied valence orbitals are included with equal occupation (2 for spin-unpolarized calculations, 1 for spin-polarized).&nbsp; Partial occupation of empty states can be set with the fermi_temp variable.</td></tr>
+<td>The nempty variable sets the number of unoccupied states.&nbsp; The default value is zero, i.e. only occupied valence orbitals are included with equal occupation (2 for spin-unpolarized calculations, 1 for spin-polarized).&nbsp; Partial occupation of empty states can be set with the fermi_temp variable.
+
+</td></tr>
+
+
 <tr>
 <td>set fermi_temp [smearing width in Kelvin]</td>
-<td>The fermi_temp variable defines the occupation of states using a Fermi-Dirac distribution.&nbsp; Metallic systems require empty states and smearing to avoid charge sloshing and ensure smooth convergence.</td></tr>
+<td>The fermi_temp variable defines the occupation of states using a Fermi-Dirac distribution.&nbsp; Metallic systems require empty states and smearing to avoid charge sloshing and ensure smooth convergence.
+
+</td></tr>
+
+
 <tr>
 <td colspan="1">randomize_wf [(optional) amplitude]</td>
-<td colspan="1">The randomize_wf command is used to provide a reasonable starting value for electronic convergence.&nbsp; It should be called before the run command any time one isn't loading a saved wavefunction from a previous run.&nbsp; The default amplitude of 0.02 is usually sufficient.</td></tr>
+<td colspan="1">The randomize_wf command is used to provide a reasonable starting value for electronic convergence.&nbsp; It should be called before the run command any time one isn't loading a saved wavefunction from a previous run.&nbsp; The default amplitude of 0.02 is usually sufficient.
+
+</td></tr>
+
+
 <tr>
 <td>run [nionic] [nscf] [nite]</td>
 <td>
 <p>The run command executes the simulation loop.&nbsp; The first argument sets the number of ionic iterations (e.g. MD steps) that are run:&nbsp; when converging the initial wavefunction this should be set to 1 or 0.&nbsp; The second argument sets the number of self-consistent iterations.&nbsp; For systems without empty states, only self-consistent iterations should be used.&nbsp; The third argument sets the number of non-self-consistent iterations to be run each self-consistent iteration:&nbsp; for systems with empty states, this should be set greater than one, typically 2-5.&nbsp; This triggers the use of charge mixing and is needed for efficient convergence.</p>
 <p>Special case:&nbsp; for some systems, a better starting point can be obtained by first initializing the system with a (fixed) localized density and minimizing the wavefunction by running several non-self-consistent iterations using the -atomic_density flag, e.g.</p>
 <p>run -atomic_density 0 1 30</p>
-<p>The normal run command should then immediately follow.</p></td></tr>
+<p>The normal run command should then immediately follow.</p>
+
+</td></tr>
+
+
 <tr>
 <td colspan="1">save [format flag] [filebase]</td>
 <td colspan="1">
@@ -107,7 +137,11 @@ atom H1 hydrogen 0.0 0.0 0.0</pre>
 <li>save -xml file.xml:&nbsp; saves a complete system checkpoint in XML format, using the <a href="http://www.quantum-simulation.org/">schema defined by the Gygi group</a>.&nbsp;&nbsp;</li>
 <li>save -vmd dir/name:&nbsp; saves all the orbitals for visualization in VMD CUBE format.</li>
 <li>save -casino dir/name:&nbsp; saves a trial wavefunction for use in CASINO DMC calculations.</li></ul>
-<p>Additional details on checkpointing can be found on <ac:link><ri:page ri:content-title="Checkpointing:  file formats and strategies" /><ac:plain-text-link-body><![CDATA[the checkpointing details and strategies page]]></ac:plain-text-link-body></ac:link>.</p></td></tr>
+<p>Additional details on checkpointing can be found on <ac:link><ri:page ri:content-title="Checkpointing:  file formats and strategies" /><ac:plain-text-link-body><![CDATA[the checkpointing details and strategies page]]></ac:plain-text-link-body></ac:link>.</p>
+
+</td></tr>
+
+
 <tr>
 <td colspan="1">quit</td>
 <td colspan="1">The quit command exits the code.</td></tr></tbody></table>
