@@ -235,29 +235,45 @@ atom H1 hydrogen 0.0 0.0 0.0</pre>
 <tr>
 <td colspan="1">set ecutden [value (Ry)]</td>
 <td colspan="1">Sets the cutoff of the charge density basis independently of the plane wave basis used for the orbitals.&nbsp; By default, the charge density basis cutoff is 4*ecut, but with ultrasoft pseudopotentials it may be necessary to increase the charge density cutoff beyond that to achieve convergence.</td></tr>
+
+
 <tr>
 <td colspan="1">set memory [option]</td>
 <td colspan="1">&nbsp;</td></tr>
+
+
 <tr>
 <td colspan="1">set hubbard_u</td>
 <td colspan="1">&nbsp;</td></tr>
+
+
 <tr>
 <td colspan="1">set savewffreq [# of steps] [filebase] [orbital # (optional)]</td>
 <td colspan="1">&nbsp;</td></tr>
+
+
 <tr>
 <td colspan="1">set savedenfreq [# of steps] [filebase (optional)]</td>
 <td colspan="1">&nbsp;</td></tr>
+
+
 <tr>
 <td colspan="1">&nbsp;</td>
 <td colspan="1">&nbsp;</td></tr>
+
+
 <tr>
 <td colspan="1">&nbsp;</td>
 <td colspan="1">&nbsp;</td></tr>
+
+
 <tr>
 <td>![shell command]</td>
 <td>
 <p>Execute a shell command, e.g.</p>
 <p>&nbsp; !cp md1.sys latest.sys</p></td></tr>
+
+
 <tr>
 <td>[input filename]</td>
 <td>Open file and execute commands within.&nbsp; All cell, species and atom commands are typically stored within a separate .sys file.&nbsp; K-point and symmetry commands are often stored in a separate file as well.&nbsp; This feature can also be used to store checkpoint commands between runs, and updated from the batch script or using the shell command.</td></tr></tbody></table>
