@@ -19,13 +19,31 @@ set cell <span class="confluence-link">[a0 vector]</span> <span class="confluenc
 set cell 1 0 0 0 1 0 0 0 1</pre>
 
 </td></tr>
-<tr>
 
-<td>species [species name] [xml filename]</td>
-<td>The species command associates a species name with a given pseudopotential file.&nbsp;</td></tr>
 <tr>
-<td>atom [atom name] [species name] [position vector] [velocity vector (optional)]</td>
-<td>The atom command defines a specific instance of a particular species (predefined with the species command) with a unique atom name, and position (in a.u.).&nbsp; The velocity can also be specified in units of Bohr*hbar/Hartree with three additional arguments.&nbsp;</td></tr>
+<td>species</td>
+<td>The species command associates a species name with a given pseudopotential file.&nbsp;
+
+<pre>Syntax: 
+species [species name] [xml filename] </pre>
+
+<pre>Example:
+species hydrogen hydrogen.xml </pre>
+
+</td></tr>
+
+<tr>
+<td>atom </td>
+<td>The atom command defines a specific instance of a particular species (predefined with the species command) with a unique atom name, and position (in a.u.).&nbsp; The velocity can also be specified in units of Bohr*hbar/Hartree with three additional arguments.&nbsp;
+
+<pre>Syntax: 
+atom [atom name] [species name] [position vector] [velocity vector (optional)] </pre>
+
+<pre>Example:
+atom H1 hydrogen 0.0 0.0 0.0</pre>
+
+</td></tr>
+
 <tr>
 <td>set nrowmax [value]</td>
 <td>The nrowmax variable defines the shape of the 2D MPI task distribution, which can significantly affect the performance and time to solution.&nbsp; The optimal value can depend on many factors, including number of atoms, type of pseudopotentials and number of MPI tasks, so it is often worth running several short test runs with different values.&nbsp; A good starting point is a large fraction of the total number of MPI tasks, e.g. 1/4 or 1/8.&nbsp; The default value is 32.</td></tr>
