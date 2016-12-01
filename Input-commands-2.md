@@ -14,6 +14,9 @@
 
 <p>Syntax: set cell <span class="confluence-link">[a0 vector]</span> <span class="confluence-link">[a1 vector]</span> <span class="confluence-link">[a2 vector]</span></p>
 
+<pre>Syntax: 
+set cell <span class="confluence-link">[a0 vector]</span> <span class="confluence-link">[a1 vector]</span> <span class="confluence-link">[a2 vector]</span></pre>
+
 <pre>Example:
 set cell 1 0 0 0 1 0 0 0 1</pre>
 
