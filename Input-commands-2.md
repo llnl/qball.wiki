@@ -8,7 +8,7 @@
 <th>Description</th></tr>
 <tr>
 <td>set cell <span class="confluence-link">[a0 vector]</span> <span class="confluence-link">[a1 vector]</span> <span class="confluence-link">[a2 vector]</span></td>
-<td>The cell variable defines the periodic simulation box.&nbsp; The nine arguments defining the three cell vectors must be space-separated and given in atomic units.<p><p>test</p></p></td></tr>
+<td>The cell variable defines the periodic simulation box.&nbsp; The nine arguments defining the three cell vectors must be space-separated and given in atomic units.<p><p><p>test</p></p></p></td></tr>
 <tr>
 <td>species [species name] [xml filename]</td>
 <td>The species command associates a species name with a given pseudopotential file.&nbsp;</td></tr>
