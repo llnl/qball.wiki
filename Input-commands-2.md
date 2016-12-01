@@ -148,7 +148,7 @@ atom H1 hydrogen 0.0 0.0 0.0</pre>
 </td></tr>
 </tbody>
 </table>
-
+<p>&nbsp;</p>
 
 <h2>Additional Options</h2>
 <p>&nbsp;</p>
@@ -407,37 +407,19 @@ atom H1 hydrogen 0.0 0.0 0.0</pre>
 <tr>
 <th>Command</th>
 <th>Description</th></tr>
+
+
 <tr>
 <td>set TD_dt&nbsp;[electronic time step (a.u.)]</td>
 <td>The electronic time step in atomic units.&nbsp; For Ehrenfest dynamics, where both electrons and atoms evolve in time simultaneously, define both the TD_dt and dt variables.</td></tr>
+
+
 <tr>
 <td>set force_complex_wf ON</td>
-<td>When set to "ON", this variable forces the wave-functions to be complex, even in cases that only require real wave-functions. This is necessary for TDDFT runs.</td></tr>
-<tr>
-<td>
-<p><span class="confluence-link"><br /></span></p></td>
-<td>&nbsp;</td></tr>
-<tr>
-<td>&nbsp;</td>
-<td>&nbsp;</td></tr>
-<tr>
-<td>&nbsp;</td>
-<td>&nbsp;</td></tr>
-<tr>
-<td colspan="1">&nbsp;</td>
-<td colspan="1">&nbsp;</td></tr>
-<tr>
-<td>&nbsp;</td>
-<td>&nbsp;</td></tr>
-<tr>
-<td>&nbsp;</td>
-<td>&nbsp;</td></tr>
-<tr>
-<td>&nbsp;</td>
-<td>&nbsp;</td></tr>
-<tr>
-<td>&nbsp;</td>
-<td>&nbsp;</td></tr></tbody></table>
+<td>When set to "ON", this variable forces the wave-functions to be complex, even in cases that only require real wave-functions. This is necessary for TDDFT runs.
+</td></tr>
+</tbody></table>
+
 <p>&nbsp;</p>
 <p>&nbsp;</p>
 <p>&nbsp;</p>
