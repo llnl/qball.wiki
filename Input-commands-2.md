@@ -276,28 +276,12 @@ atom H1 hydrogen 0.0 0.0 0.0</pre>
 
 <tr>
 <td>[input filename]</td>
-<td>Open file and execute commands within.&nbsp; All cell, species and atom commands are typically stored within a separate .sys file.&nbsp; K-point and symmetry commands are often stored in a separate file as well.&nbsp; This feature can also be used to store checkpoint commands between runs, and updated from the batch script or using the shell command.</td></tr></tbody></table>
-<p>&nbsp;</p>
-<p>Example input file:&nbsp; bcc tantalum</p><ac:structured-macro ac:name="code"><ac:parameter ac:name="title">bccta.i</ac:parameter><ac:parameter ac:name="language">text</ac:parameter><ac:plain-text-body><![CDATA[set nrowmax 8
-bccta.sys
-set ecut 80.0
-set xc PBE
-set wf_dyn PSDA
-set ecutprec 8.0
-set nempty 4
-set fermi_temp 500.0
-set charge_mix_coeff 0.7
-set charge_mix_rcut 4.0
-set nparallelkpts 4
-bccta.kpt
-set threshold_scf 1.E-10 10
-set run_timer 29 m
+<td>Open file and execute commands within.&nbsp; All cell, species and atom commands are typically stored within a separate .sys file.&nbsp; K-point and symmetry commands are often stored in a separate file as well.&nbsp; This feature can also be used to store checkpoint commands between runs, and updated from the batch script or using the shell command.
+</td></tr>
+</tbody>
+</table>
 
-randomize_wf
-run 0 500 3
-save -states wfsave/bccta
-quit]]></ac:plain-text-body></ac:structured-macro>
-<p>Files:&nbsp; <ac:link><ri:attachment ri:filename="bccta.i" /></ac:link>, <ac:link><ri:attachment ri:filename="bccta.kpt" /></ac:link>, <ac:link><ri:attachment ri:filename="bccta.sys" /></ac:link>, <ac:link><ri:attachment ri:filename="TM_PBEGGA_Ta.xml" /></ac:link>, <ac:link><ri:attachment ri:filename="bccta.out" /></ac:link></p>
+
 <h2>Moving the Atoms:&nbsp; Structural Relaxation and Molecular Dynamics</h2>
 <p>&nbsp;</p>
 <table>
@@ -305,9 +289,15 @@ quit]]></ac:plain-text-body></ac:structured-macro>
 <tr>
 <th>Command</th>
 <th>Description</th></tr>
+
+
 <tr>
 <td>set dt [ionic time step (a.u.)]</td>
-<td>The ionic time step in atomic units.&nbsp; (1 a.u. = 0.0241888 femptoseconds)</td></tr>
+<td>The ionic time step in atomic units.&nbsp; (1 a.u. = 0.0241888 femptoseconds)
+
+</td></tr>
+
+
 <tr>
 <td>set atoms_dyn [option]</td>
 <td>
@@ -320,11 +310,18 @@ quit]]></ac:plain-text-body></ac:structured-macro>
 <li>CG:&nbsp; conjugate gradient</li>
 <li>BMD:&nbsp; blocked molecular dynamics</li>
 <li>IMPULSIVE:&nbsp; velocities are kept fixed</li></ul>
-<p>See the page on structural relaxation (to be added) for further information on when and how to use the different algorithms.</p></td></tr>
+<p>See the page on structural relaxation (to be added) for further information on when and how to use the different algorithms.</p>
+</td></tr>
+
+
 <tr>
 <td>
 <p>set threshold_force [force threshold] [# of ionic steps]<span class="confluence-link">&nbsp;</span></p></td>
-<td>The threshold_force variable stops the simulation once the magnitude of the maximum force component on any atom remains less than the threshold amount over the chosen number of ionic steps.</td></tr>
+<td>The threshold_force variable stops the simulation once the magnitude of the maximum force component on any atom remains less than the threshold amount over the chosen number of ionic steps.
+
+</td></tr>
+
+
 <tr>
 <td>set thermostat [option]</td>
 <td>
@@ -333,16 +330,26 @@ quit]]></ac:plain-text-body></ac:structured-macro>
 <li>OFF:&nbsp; thermostat is disabled (default).</li>
 <li>SCALING:&nbsp; simple velocity rescaling</li>
 <li>ANDERSEN: stochastic thermostat, particle velocities are changed randomly with frequency 1/th_time with velocities sampled from a Maxwell distribution.</li>
-<li>LOWE: stochastic thermostat, similar to Andersen but with total momentum conservation.</li></ul></td></tr>
+<li>LOWE: stochastic thermostat, similar to Andersen but with total momentum conservation.</li></ul>
+
+</td></tr>
+
+
 <tr>
 <td>&nbsp;set th_temp [thermostat temperature (K)]</td>
 <td>The th_temp variables sets the target thermostat temperature in Kelvin.&nbsp; The default value is 0 K.</td></tr>
+
+
 <tr>
 <td colspan="1">&nbsp;set th_time [thermostat time scale (a.u.)]</td>
 <td colspan="1">The th_time variable sets the thermostat time constant.&nbsp; For the scaling thermostat, this corresponds to how quickly velocities are rescaled toward the target temperature.&nbsp; For stochastic thermostats, this controls the collision frequency.&nbsp; The default value is 5000.0 a.u.</td></tr>
+
+
 <tr>
 <td>&nbsp;set th_width [thermostat width (K)]</td>
 <td>The th_width variable sets the thermostat temperature window size for the scaling thermostat.&nbsp; Smaller values keep the temperature more tightly coupled to the reference temperature defined by th_temp, but can unphysically damp thermal fluctuations.&nbsp; Larger values may allow the temperature to stray undesirably far from the reference temperature.&nbsp; The default value is 100 K.</td></tr>
+
+
 <tr>
 <td>&nbsp;set center_of_mass [option]</td>
 <td>
@@ -357,27 +364,40 @@ quit]]></ac:plain-text-body></ac:structured-macro>
 <li>SIMPLE:&nbsp; linear extrapolation using stored wavefunction velocity.</li>
 <li>ASP:&nbsp;</li>
 <li>NTC:&nbsp;</li></ul></td></tr>
+
+
 <tr>
 <td>lock [atom name or species name]</td>
 <td>The lock command prevents any atom of the given species name or atom name from changing position during the simulation.</td></tr>
+
+
 <tr>
 <td colspan="1">savesys [.sys filename]</td>
 <td colspan="1">Save atomic positions, species and cell information in a .sys file for future restarting.&nbsp; Use in conjunction with the save command to checkpoint systems where the atoms have moved from their original positions.</td></tr>
+
+
 <tr>
 <td colspan="1">mdsave</td>
 <td colspan="1">Save a snapshot of the current ionic iteration (electronic orbitals, .sys file, and md iteration number) in a md.000[iteration #] subdirectory.</td></tr>
+
+
 <tr>
 <td colspan="1">set mditer [ionic iteration #]</td>
 <td colspan="1">Use the mditer variable to manually override the iteration # stored by a past save command.&nbsp; By default, the code will automatically save and load the iteration number whenever the wavefunction is saved or loaded.</td></tr>
+
+
 <tr>
 <td colspan="1">set savefreq [# of ionic steps]</td>
 <td colspan="1">Set this variable to automatically execute the mdsave command every savefreq ionic steps.&nbsp; This option is off by default.
 </td></tr>
+
+
 <tr>
 <td colspan="1">set_velocity [atom name] [vx] [vy] [vz] </td>
 <td colspan="1">Sets the velocity of the selected atom to the specified velocity.
 </td></tr>
-</tbody></table>
+</tbody>
+</table>
 <p>&nbsp;</p>
 
 <h2>TDDFT and Ehrenfest Dynamics:&nbsp; Evolving the Electrons Explicitly in Time</h2>
