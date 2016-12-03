@@ -175,8 +175,11 @@ randomize_wf</pre>
 <td>run</td>
 <td>
 <p>The run command executes the simulation loop.&nbsp; The first argument sets the number of ionic iterations (e.g. MD steps) that are run:&nbsp; when converging the initial wavefunction this should be set to 1 or 0.&nbsp; The second argument sets the number of self-consistent iterations.&nbsp; For systems without empty states, only self-consistent iterations should be used.&nbsp; The third argument sets the number of non-self-consistent iterations to be run each self-consistent iteration:&nbsp; for systems with empty states, this should be set greater than one, typically 2-5.&nbsp; This triggers the use of charge mixing and is needed for efficient convergence.</p>
-<p>Special case:&nbsp; for some systems, a better starting point can be obtained by first initializing the system with a (fixed) localized density and minimizing the wavefunction by running several non-self-consistent iterations using the -atomic_density flag, e.g.</p>
-<p>run -atomic_density 0 1 30</p>
+<p>Special case:&nbsp; for some systems, a better starting point can be obtained by first initializing the system with a (fixed) localized density and minimizing the wavefunction by running several non-self-consistent iterations using the -atomic_density flag, e.g.
+
+<pre>
+run -atomic_density 0 1 30</pre>
+
 <p>The normal run command should then immediately follow.</p>
 
 <pre>Syntax:
