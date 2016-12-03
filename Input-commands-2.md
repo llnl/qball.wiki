@@ -122,6 +122,7 @@ set spin 1.0</pre>
 <p>See <ac:link><ri:page ri:content-title="Tips for wavefunction convergence" /><ac:plain-text-link-body><![CDATA[the page on converging the wavefunction]]></ac:plain-text-link-body></ac:link> for further information on when and how to use the different algorithms.</p>
 
 
+
 <pre>Syntax:
 set wf_dyn [method name]</pre>
 
