@@ -189,7 +189,7 @@ run 100 1</pre>
 
 
 <tr>
-<td colspan="1">save [format flag] [filebase]</td>
+<td colspan="1">save</td>
 <td colspan="1">
 <p>The save command is used to checkpoint the simulation, storing the orbitals in binary, xml, CASINO, or one of several visualization formats.&nbsp; The format flag can be:</p>
 <ul>
@@ -201,12 +201,22 @@ run 100 1</pre>
 <li>save -casino dir/name:&nbsp; saves a trial wavefunction for use in CASINO DMC calculations.</li></ul>
 <p>Additional details on checkpointing can be found on <ac:link><ri:page ri:content-title="Checkpointing:  file formats and strategies" /><ac:plain-text-link-body><![CDATA[the checkpointing details and strategies page]]></ac:plain-text-link-body></ac:link>.</p>
 
+<pre>Syntax:
+save [format flag] [filebase]</pre>
+
+<pre>Example:
+save -states restart/gs</pre>
+
 </td></tr>
 
 
 <tr>
 <td colspan="1">quit</td>
 <td colspan="1">The quit command exits the code.
+
+<pre>Syntax:
+quit</pre>
+
 </td></tr>
 </tbody>
 </table>
