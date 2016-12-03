@@ -261,14 +261,19 @@ set iprint 10</pre>
 <td>The run_timer variable sets a time limit on all subsequent run commands.&nbsp; Within a run command, if the code estimates that the current number of iterations will exceed the time limit, the number of iterations will be reduced to finish within the limit and no further run commands will be executed.&nbsp; Only one save command and one savesys command will be executed once the run_timer is exceeded, all subsequent save commands will be skipped.
 Options for units of time include:</p>
 <ul>
-<li>days&nbsp;expressed as</li>
+<li>days:&nbsp;expressed as "d", "D", "day", "days", "Days"</li>
+<li>hours:&nbsp;expressed as "h", "H", "hour", "hours", "Hours"</li>
+<li>minutes:&nbsp;expressed as "m", "min", "Min", "mins", "minute", "minutes", "Minutes"</li>
+<li>seconds:&nbsp;This is the default. Units will be interpreted as seconds if none of the above options are provided </li>
 </ul>
 
 <pre>Syntax:
 set run_timer [time] [unit]</pre>
 
 <pre>Example:
-set run_timer </pre>
+set run_timer 11 H
+set run_timer 0.5 days
+set run_timer 100 Min </pre>
 
 </td></tr>
 
