@@ -133,33 +133,57 @@ set wf_dyn ETRS</pre>
 
 
 <tr>
-<td>set nempty [# of empty states]</td>
+<td>set nempty</td>
 <td>The nempty variable sets the number of unoccupied states.&nbsp; The default value is zero, i.e. only occupied valence orbitals are included with equal occupation (2 for spin-unpolarized calculations, 1 for spin-polarized).&nbsp; Partial occupation of empty states can be set with the fermi_temp variable.
 
+<pre>Syntax:
+set nempty [# of empty states]</pre>
+
+<pre>Example:
+set nempty 10</pre>
+
 </td></tr>
 
 
 <tr>
-<td>set fermi_temp [smearing width in Kelvin]</td>
+<td>set fermi_temp</td>
 <td>The fermi_temp variable defines the occupation of states using a Fermi-Dirac distribution.&nbsp; Metallic systems require empty states and smearing to avoid charge sloshing and ensure smooth convergence.
 
+<pre>Syntax:
+set fermi_temp [smearing width in Kelvin]</pre>
+
+<pre>Example:
+set fermi_temp 300</pre>
+
 </td></tr>
 
 
 <tr>
-<td colspan="1">randomize_wf [(optional) amplitude]</td>
+<td colspan="1">randomize_wf</td>
 <td colspan="1">The randomize_wf command is used to provide a reasonable starting value for electronic convergence.&nbsp; It should be called before the run command any time one isn't loading a saved wavefunction from a previous run.&nbsp; The default amplitude of 0.02 is usually sufficient.
 
+<pre>Syntax:
+randomize_wf [(optional) amplitude]</pre>
+
+<pre>Example:
+randomize_wf</pre>
+
 </td></tr>
 
 
 <tr>
-<td>run [nionic] [nscf] [nite]</td>
+<td>run</td>
 <td>
 <p>The run command executes the simulation loop.&nbsp; The first argument sets the number of ionic iterations (e.g. MD steps) that are run:&nbsp; when converging the initial wavefunction this should be set to 1 or 0.&nbsp; The second argument sets the number of self-consistent iterations.&nbsp; For systems without empty states, only self-consistent iterations should be used.&nbsp; The third argument sets the number of non-self-consistent iterations to be run each self-consistent iteration:&nbsp; for systems with empty states, this should be set greater than one, typically 2-5.&nbsp; This triggers the use of charge mixing and is needed for efficient convergence.</p>
 <p>Special case:&nbsp; for some systems, a better starting point can be obtained by first initializing the system with a (fixed) localized density and minimizing the wavefunction by running several non-self-consistent iterations using the -atomic_density flag, e.g.</p>
 <p>run -atomic_density 0 1 30</p>
 <p>The normal run command should then immediately follow.</p>
+
+<pre>Syntax:
+run [nionic] [nscf] [(optional)nite]</pre>
+
+<pre>Example:
+run 100 1</pre>
 
 </td></tr>
 
