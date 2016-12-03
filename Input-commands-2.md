@@ -231,21 +231,42 @@ quit</pre>
 <th>Description</th></tr>
 
 <tr>
-<td>set threshold_scf&nbsp;[energy threshold] [# of scf steps]<span class="confluence-link">&nbsp;</span></td>
+<td>set threshold_scf<span class="confluence-link">&nbsp;</span></td>
 <td>The threshold_scf variable stops the simulation once the total energy changes by less than the threshold amount over the chosen number of scf steps.&nbsp; Typical values for wavefunction convergence are 1.0E-9 or 1.0E-10 and 10-20 scf steps.&nbsp; For MD, larger thresholds can be used, e.g. 1.0E-5 and 3-4 scf steps.
 
+<pre>Syntax:
+set threshold_scf [energy threshold] [# of scf steps]</pre>
+
+<pre>Example:
+set threshold_scf 1e-5 4</pre>
+
 </td></tr>
 
 
 <tr>
-<td colspan="1">set iprint [# of scf steps]</td>
+<td colspan="1">set iprint</td>
 <td colspan="1">The iprint variable controls how often the occupation and eigenvalues are printed to output when empty states are used.&nbsp; The default value is 1, i.e. printing occupation and eigenvalues after every scf iteration.
+
+<pre>Syntax:
+set iprint [# of scf steps]</pre>
+
+<pre>Example:
+set iprint 10</pre>
+
 </td></tr>
 
 
 <tr>
-<td>set run_timer [time] [unit]</td>
-<td>The run_timer variable sets a time limit on all subsequent run commands.&nbsp; Within a run command, if the code estimates that the current number of iterations will exceed the time limit, the number of iterations will be reduced to finish within the limit and no further run commands will be executed.&nbsp; Only one save command and one savesys command will be executed once the run_timer is exceeded, all subsequent save commands will be skipped.</td></tr>
+<td>set run_timer</td>
+<td>The run_timer variable sets a time limit on all subsequent run commands.&nbsp; Within a run command, if the code estimates that the current number of iterations will exceed the time limit, the number of iterations will be reduced to finish within the limit and no further run commands will be executed.&nbsp; Only one save command and one savesys command will be executed once the run_timer is exceeded, all subsequent save commands will be skipped.
+
+<pre>Syntax:
+set run_timer [time] [unit]</pre>
+
+<pre>Example:
+set run_timer </pre>
+
+</td></tr>
 
 
 <tr>
