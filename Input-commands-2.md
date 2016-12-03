@@ -305,22 +305,48 @@ set wf_diag T</pre>
 
 
 <tr>
-<td>set ecutprec [value (Ry)]</td>
-<td>Defines the energy cutoff used by the preconditioner.&nbsp; Qbox uses a simple diagonal preconditioning matrix, where the diagonal terms are equal to the inverse kinetic energy of the corresponding plane wave.&nbsp; To avoid instability, it is often best to instead use a constant value for the lowest energy terms.&nbsp; The ecutprec variable defines the boundary below which preconditioning terms are replaced by a constant.&nbsp; Typical values are in the range of 4-8 Ry.</td></tr>
+<td>set ecutprec</td>
+<td>Defines the energy cutoff used by the preconditioner.&nbsp; Qball uses a simple diagonal preconditioning matrix, where the diagonal terms are equal to the inverse kinetic energy of the corresponding plane wave.&nbsp; To avoid instability, it is often best to instead use a constant value for the lowest energy terms.&nbsp; The ecutprec variable defines the boundary below which preconditioning terms are replaced by a constant.&nbsp; Typical values are in the range of 4-8 Ry.
+
+<pre>Syntax:
+set ecutprec [value (Ry)]</pre>
+
+<pre>Example:
+set ecutprec 8</pre>
+
+</td></tr>
 
 
 <tr>
-<td colspan="1">set charge_mixing [option]</td>
+<td colspan="1">set charge_mixing</td>
 <td colspan="1">
 <p>The charge_mixing variable can be used to change mixing algorithms or disable mixing entirely.&nbsp; Options include:</p>
 <ul>
 <li>ANDERSON:&nbsp; Anderson accelerated charge mixing (default).</li>
 <li>SIMPLE:&nbsp; simple charge mixing.</li>
 <li>OFF:&nbsp; no charge mixing.</li></ul>
-<p>The default charge mixing parameters (below) are set to be relatively aggressive, and should be modified for systems which are converging slowly or not at all.&nbsp; Some systems (e.g. surfaces, transition metals) can be highly sensitive to mixing parameters and require very conservative options to converge at all.</p></td></tr>
+<p>The default charge mixing parameters (below) are set to be relatively aggressive, and should be modified for systems which are converging slowly or not at all.&nbsp; Some systems (e.g. surfaces, transition metals) can be highly sensitive to mixing parameters and require very conservative options to converge at all.</p>
+
+<pre>Syntax:
+set charge_mixing [option]</pre>
+
+<pre>Example:
+set charge_mixing ANDERSON</pre>
+
+</td></tr>
+
+
 <tr>
-<td>set charge_mix_coeff [value]</td>
-<td>Sets the mixing coefficient.&nbsp; Values should be between 0.0 and 1.0.&nbsp; The most conservative value is 1.0, the default value is 0.5.</td></tr>
+<td>set charge_mix_coeff</td>
+<td>Sets the mixing coefficient.&nbsp; Values should be between 0.0 and 1.0.&nbsp; The most conservative value is 1.0, the default value is 0.5.
+
+<pre>Syntax:
+set charge_mix_coeff [value]</pre>
+
+<pre>Example:
+set charge_mix_coeff 0.7</pre>
+
+</td></tr>
 
 
 <tr>
