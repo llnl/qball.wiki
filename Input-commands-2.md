@@ -135,6 +135,8 @@ set wf_dyn ETRS</pre>
 <tr>
 <td>set nempty</td>
 <td>The nempty variable sets the number of unoccupied states.&nbsp; The default value is zero, i.e. only occupied valence orbitals are included with equal occupation (2 for spin-unpolarized calculations, 1 for spin-polarized).&nbsp; Partial occupation of empty states can be set with the fermi_temp variable.
+Note: Using PSDA for wavefunction dynamics will not work when the system has unoccupied states.
+
 
 <pre>Syntax:
 set nempty [# of empty states]</pre>
@@ -282,7 +284,7 @@ set run_timer 100 Min </pre>
 
 
 <tr>
-<td>set wf_diag [option]</td>
+<td>set wf_diag</td>
 <td>
 <p>The wf_diag variable can be used to force subspace diagonalization of the orbitals in cases where they otherwise would not be (nempty = 0), or to enable computation of Maximally-Localized Wannier Functions.&nbsp; Valid options are:</p>
 <ul>
@@ -290,7 +292,16 @@ set run_timer 100 Min </pre>
 <li>F:&nbsp; subspace diagonalization is off.</li>
 <li>EIGVAL:&nbsp; subspace diagonalization is on, only eigenvalues are computed and printed.</li>
 <li>MLWF:&nbsp; Maximally-Localized Wannier Functions are computed.</li>
-<li>MLWFC:&nbsp; Only the centers of the maximally-localized Wannier functions are computed and printed.</li></ul></td></tr>
+<li>MLWFC:&nbsp; Only the centers of the maximally-localized Wannier functions are computed and printed.</li></ul>
+Note: Using PSDA for wavefunction dynamics will not work when wf_diag is true.
+
+<pre>Syntax:
+set wf_diag [option]</pre>
+
+<pre>Example:
+set wf_diag T</pre>
+
+</td></tr>
 
 
 <tr>
