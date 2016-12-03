@@ -117,16 +117,18 @@ set spin 1.0</pre>
 <li>TDEULER:&nbsp;</li>
 <li>SOTD:</li>
 <li>SORKTD:Time-dependent propagation with second order Runge-Kutta </li>
-<li>FORKTD: Time-dependent propagation with classical fourth order Runge-Kutta </li></ul>
-<li>ETRS: Time-dependent propagation with Enforced Time Reversal Symmetry </li>
+<li>FORKTD: Time-dependent propagation with classical fourth order Runge-Kutta </li>
+<li>ETRS: Time-dependent propagation with Enforced Time Reversal Symmetry </li></ul>
 <p>See <ac:link><ri:page ri:content-title="Tips for wavefunction convergence" /><ac:plain-text-link-body><![CDATA[the page on converging the wavefunction]]></ac:plain-text-link-body></ac:link> for further information on when and how to use the different algorithms.</p>
-</td></tr>
+
 
 <pre>Syntax:
 set wf_dyn [method name]</pre>
 
 <pre>Example:
 set wf_dyn ETRS</pre>
+
+</td></tr>
 
 
 <tr>
