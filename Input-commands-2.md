@@ -45,17 +45,33 @@ atom H1 hydrogen 0.0 0.0 0.0</pre>
 </td></tr>
 
 <tr>
-<td>set nrowmax [value]</td>
-<td>The nrowmax variable defines the shape of the 2D MPI task distribution, which can significantly affect the performance and time to solution.&nbsp; The optimal value can depend on many factors, including number of atoms, type of pseudopotentials and number of MPI tasks, so it is often worth running several short test runs with different values.&nbsp; A good starting point is a large fraction of the total number of MPI tasks, e.g. 1/4 or 1/8.&nbsp; The default value is 32.</td></tr>
-<tr>
-<td>set ecut [value (Ry)]</td>
-<td>The ecut variable defines the wavefunction basis and is given in Rydbergs.
+<td>set nrowmax </td>
+<td>The nrowmax variable defines the shape of the 2D MPI task distribution, which can significantly affect the performance and time to solution.&nbsp; The optimal value can depend on many factors, including number of atoms, type of pseudopotentials and number of MPI tasks, so it is often worth running several short test runs with different values.&nbsp; A good starting point is a large fraction of the total number of MPI tasks, e.g. 1/4 or 1/8.&nbsp; The default value is 32.
+
+<pre>Syntax:
+set nrowmax [value]</pre>
+
+<pre>Example:
+set nrowmax 32</pre>
 
 </td></tr>
 
 
 <tr>
-<td colspan="1">set xc [exchange-correlation functional]</td>
+<td>set ecut </td>
+<td>The ecut variable defines the wavefunction basis and is given in Rydbergs.
+
+<pre>Syntax:
+set ecut [value (Ry)]</pre>
+
+<pre>Example:
+set ecut 50</pre>
+
+</td></tr>
+
+
+<tr>
+<td colspan="1">set xc</td>
 <td colspan="1">
 <p>The xc variable sets the exchange-correlation functional.&nbsp; Valid options are:</p>
 <ul>
@@ -65,17 +81,30 @@ atom H1 hydrogen 0.0 0.0 0.0</pre>
 <li>PBEsol:</li>
 <li>PBErev:</li></ul>
 
+<pre>Syntax:
+set xc [exchange-correlation functional]</pre>
+
+<pre>Example:
+set xc LDA</pre>
+
 </td></tr>
 
 
 <tr>
-<td colspan="1">set spin [delta spin]</td>
+<td colspan="1">set spin</td>
 <td colspan="1">The spin variable enables a spin-polarized calculation in which up electrons and down electrons are represented separately.&nbsp; This doubles the computational cost of the calculation, but should scale perfectly due to the weak coupling between the two spin channels. Therefore doubling the number of cores should give the spin polarized case the same time to solution as the spin unpolarized case.&nbsp; delta_spin = 1.0 corresponds to promoting one electron from the down channel to the up channel.&nbsp; delta_spin = 0.0 should give identical results to the unpolarized case.
+
+<pre>Syntax:
+set spin [delta spin]</pre>
+
+<pre>Example:
+set spin 1.0</pre>
+
 </td></tr>
 
 
 <tr>
-<td>set wf_dyn [method name]</td>
+<td>set wf_dyn</td>
 <td>
 <p>The wf_dyn variable defines the method used to relax or evolve the electronic wavefunction.&nbsp; Options include:</p>
 <ul>
@@ -87,11 +116,17 @@ atom H1 hydrogen 0.0 0.0 0.0</pre>
 <li>JD:&nbsp; Jacobi-Davidson</li>
 <li>TDEULER:&nbsp;</li>
 <li>SOTD:</li>
-<li>SORKTD:</li>
-<li>FORKTD:</li></ul>
-<li>ETRS: test</li>
+<li>SORKTD:Time-dependent propagation with second order Runge-Kutta </li>
+<li>FORKTD: Time-dependent propagation with classical fourth order Runge-Kutta </li></ul>
+<li>ETRS: Time-dependent propagation with Enforced Time Reversal Symmetry </li>
 <p>See <ac:link><ri:page ri:content-title="Tips for wavefunction convergence" /><ac:plain-text-link-body><![CDATA[the page on converging the wavefunction]]></ac:plain-text-link-body></ac:link> for further information on when and how to use the different algorithms.</p>
 </td></tr>
+
+<pre>Syntax:
+set wf_dyn [method name]</pre>
+
+<pre>Example:
+set wf_dyn ETRS</pre>
 
 
 <tr>
