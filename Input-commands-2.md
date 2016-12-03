@@ -350,33 +350,93 @@ set charge_mix_coeff 0.7</pre>
 
 
 <tr>
-<td colspan="1">set charge_mix_rcut [value (a.u.)]</td>
-<td colspan="1">Sets the mixing cutoff.&nbsp; The default value is 10 a.u., smaller values are more conservative.</td></tr>
+<td colspan="1">set charge_mix_rcut</td>
+<td colspan="1">Sets the mixing cutoff.&nbsp; The default value is 10 a.u., smaller values are more conservative.
+
+<pre>Syntax:
+set charge_mix_rcut [value (a.u.)]</pre>
+
+<pre>Example:
+set charge_mix_rcut 7</pre>
+
+</td></tr>
 
 
 <tr>
-<td>set charge_mix_ndim [value]</td>
-<td>Sets the dimension of the Anderson acceleration of charge mixing, i.e. the number of past density snapshots that are included in the mixed density.&nbsp; The default value is 3.</td></tr>
+<td>set charge_mix_ndim </td>
+<td>Sets the dimension of the Anderson acceleration of charge mixing, i.e. the number of past density snapshots that are included in the mixed density.&nbsp; The default value is 3.
+
+<pre>Syntax:
+set charge_mix_ndim [value]</pre>
+
+<pre>Example:
+set charge_mix_ndim 2</pre>
+
+
+</td></tr>
 
 
 <tr>
-<td>kpoint&nbsp;[kx] [ky] [kz] [weight]&nbsp;[coordinate system (optional)]</td>
-<td>The kpoint command defines all the k-points to be sampled over along with their associated weights.&nbsp; The default usage is to provide k-points in crystalline coordinates, e.g. fractions of reciprocal lattice vectors.&nbsp; However, if desired, one can provide k-points in Cartesian coordinates by adding the keyword &quot;cartesian&quot; after the weight.&nbsp; The user is expected to provide a sensible set of k-points:&nbsp; the code will not prevent you from running something mathematically incorrect or physically illogical.</td></tr>
+<td>kpoint</td>
+<td>The kpoint command defines all the k-points to be sampled over along with their associated weights.&nbsp; The default usage is to provide k-points in crystalline coordinates, e.g. fractions of reciprocal lattice vectors.&nbsp; However, if desired, one can provide k-points in Cartesian coordinates by adding the keyword &quot;cartesian&quot; after the weight.&nbsp; The user is expected to provide a sensible set of k-points:&nbsp; the code will not prevent you from running something mathematically incorrect or physically illogical.
+
+
+<pre>Syntax:
+kpoint [kx] [ky] [kz] [weight] [coordinate system (optional)]</pre>
+
+<pre>Example:
+kpoint 0.0 0.0 0.0 1.0</pre>
+
+</td></tr>
 
 
 <tr>
-<td colspan="1">symmetry [s00 s01 s02 s10 s11 s12 s20 s21 s22]</td>
-<td colspan="1">The symmetry command defines the symmetry operators to apply to the charge density to correctly sample the full Brillouin zone from an irreducible set of k-point vectors.</td></tr>
+<td colspan="1">symmetry</td>
+<td colspan="1">The symmetry command defines the symmetry operators to apply to the charge density to correctly sample the full Brillouin zone from an irreducible set of k-point vectors.
+
+
+<pre>Syntax:
+symmetry [s00 s01 s02 s10 s11 s12 s20 s21 s22]</pre>
+
+<pre>Example:
+symmetry 1 0 0 0 1 0 0 0 1 </pre>
+
+</td></tr>
 
 
 <tr>
-<td colspan="1">set nparallelkpts [value]</td>
-<td colspan="1">Sets the number of k-points to be done in parallel during the run.&nbsp; The number of MPI tasks should be divisible by nparallelkpts.&nbsp; If the number of tasks is a multiple of the total number of k-points, the best parallel efficiency will be achieved when nparallelkpts is equal to the number of k-points.&nbsp; Otherwise, one should choose a value that leaves a roughly equal number of k-points on each subset of tasks.&nbsp; For example, if one is running with 20 k-points on 64 tasks, setting nparallelkpts to 4 will result in five k-points on each group of 16 tasks.&nbsp; If nparallelkpts were set to 16 in this example, one would end up with 12 groups of four tasks which had only one k-point and four groups and four tasks which had two, resulting in significant load imbalance.</td></tr>
+<td colspan="1">set nparallelkpts</td>
+<td colspan="1">Sets the number of k-points to be done in parallel during the run.&nbsp; The number of MPI tasks should be divisible by nparallelkpts.&nbsp; If the number of tasks is a multiple of the total number of k-points, the best parallel efficiency will be achieved when nparallelkpts is equal to the number of k-points.&nbsp; Otherwise, one should choose a value that leaves a roughly equal number of k-points on each subset of tasks.&nbsp; For example, if one is running with 20 k-points on 64 tasks, setting nparallelkpts to 4 will result in five k-points on each group of 16 tasks.&nbsp; If nparallelkpts were set to 16 in this example, one would end up with 12 groups of four tasks which had only one k-point and four groups and four tasks which had two, resulting in significant load imbalance.
+
+
+<pre>Syntax:
+set nparallelkpts [value]</pre>
+
+<pre>Example:
+set nparallelkpts 2</pre>
+
+</td></tr>
 
 
 <tr>
 <td colspan="1">set ecutden [value (Ry)]</td>
-<td colspan="1">Sets the cutoff of the charge density basis independently of the plane wave basis used for the orbitals.&nbsp; By default, the charge density basis cutoff is 4*ecut, but with ultrasoft pseudopotentials it may be necessary to increase the charge density cutoff beyond that to achieve convergence.</td></tr>
+<td colspan="1">Sets the cutoff of the charge density basis independently of the plane wave basis used for the orbitals.&nbsp; By default, the charge density basis cutoff is 4*ecut, but with ultrasoft pseudopotentials it may be necessary to increase the charge density cutoff beyond that to achieve convergence.
+
+
+<pre>Syntax:
+</pre>
+
+<pre>Example:
+</pre>
+
+<pre>Syntax:
+</pre>
+
+<pre>Example:
+</pre>
+
+
+</td></tr>
 
 
 <tr>
