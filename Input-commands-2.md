@@ -419,22 +419,15 @@ set nparallelkpts 2</pre>
 
 
 <tr>
-<td colspan="1">set ecutden [value (Ry)]</td>
+<td colspan="1">set ecutden</td>
 <td colspan="1">Sets the cutoff of the charge density basis independently of the plane wave basis used for the orbitals.&nbsp; By default, the charge density basis cutoff is 4*ecut, but with ultrasoft pseudopotentials it may be necessary to increase the charge density cutoff beyond that to achieve convergence.
 
 
 <pre>Syntax:
-</pre>
+set ecutden [value (Ry)]</pre>
 
 <pre>Example:
-</pre>
-
-<pre>Syntax:
-</pre>
-
-<pre>Example:
-</pre>
-
+set ecutden 30 </pre>
 
 </td></tr>
 
@@ -473,7 +466,19 @@ set nparallelkpts 2</pre>
 <td>![shell command]</td>
 <td>
 <p>Execute a shell command, e.g.</p>
-<p>&nbsp; !cp md1.sys latest.sys</p></td></tr>
+
+<pre>Example:
+!cp md1.sys latest.sys</pre>
+
+
+<pre>Syntax:
+</pre>
+
+<pre>Example:
+</pre>
+
+
+</td></tr>
 
 
 <tr>
