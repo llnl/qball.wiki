@@ -58,7 +58,7 @@ Make a note of this value for the total energy and the kpoint mesh that you used
 
 When you have run several calculations with different kpoint meshes, plot the energy of the GaAs unit cell as a function of the number of kpoints used. Using kpoint (NxNxN) kpoint meshes for N between 1 and 10, we got the following plot: ![Kpoint-convergence-plot](https://github.com/LLNL/qball/blob/master/examples/tutorial/images/kpoint_convergence.png) but we can see a bit more if we zoom in: ![Kpoint-convergence-plot-zoomed](https://github.com/LLNL/qball/blob/master/examples/tutorial/images/kpoint_convergence_zoom.png).
 
-You can see from the images linked above that for equipartitioned kpoint meshes with more than perhaps 27 kpoints (a 3x3x3 mesh), the energy of the GaAs unit cell seems to oscillate. The amplitude of the oscillations should increase with the number of kpoints used. The number of kpoints that you use should therefore be determined by your application and the accuracy required.
+You can see from the images linked above that for equipartitioned kpoint meshes with more than perhaps 27 kpoints (a 3x3x3 mesh), the energy of the GaAs unit cell seems to oscillate. The amplitude of the oscillations should decrease with the number of kpoints used. The number of kpoints that you use should therefore be determined by your application and the accuracy required.
 
 
 ## Appendix
