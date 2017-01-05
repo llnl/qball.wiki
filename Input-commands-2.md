@@ -469,15 +469,6 @@ set ecutden 30 </pre>
 
 <pre>Example:
 !cp md1.sys latest.sys</pre>
-
-
-<pre>Syntax:
-</pre>
-
-<pre>Example:
-</pre>
-
-
 </td></tr>
 
 
@@ -499,14 +490,21 @@ set ecutden 30 </pre>
 
 
 <tr>
-<td>set dt [ionic time step (a.u.)]</td>
+<td>set dt</td>
 <td>The ionic time step in atomic units.&nbsp; (1 a.u. = 0.0241888 femptoseconds)
+
+
+<pre>Syntax:
+set dt [ionic time step (a.u.)]</pre>
+
+<pre>Example:
+set dt 0.02</pre>
 
 </td></tr>
 
 
 <tr>
-<td>set atoms_dyn [option]</td>
+<td>set atoms_dyn</td>
 <td>
 <p>The atoms_dyn variable defines the method used to move the atoms.&nbsp; Options include:</p>
 <ul>
@@ -518,19 +516,33 @@ set ecutden 30 </pre>
 <li>BMD:&nbsp; blocked molecular dynamics</li>
 <li>IMPULSIVE:&nbsp; velocities are kept fixed</li></ul>
 <p>See the page on structural relaxation (to be added) for further information on when and how to use the different algorithms.</p>
+
+
+<pre>Syntax:
+set atoms_dyn [option]</pre>
+
+<pre>Example:
+set atoms_dyn MD</pre>
+
 </td></tr>
 
 
 <tr>
 <td>
-<p>set threshold_force [force threshold] [# of ionic steps]<span class="confluence-link">&nbsp;</span></p></td>
+<p>set threshold_force<span class="confluence-link">&nbsp;</span></p></td>
 <td>The threshold_force variable stops the simulation once the magnitude of the maximum force component on any atom remains less than the threshold amount over the chosen number of ionic steps.
+
+<pre>Syntax:
+set threshold_force [force threshold]</pre>
+
+<pre>Example:
+set threshold_force 0.0001 10 </pre>
 
 </td></tr>
 
 
 <tr>
-<td>set thermostat [option]</td>
+<td>set thermostat</td>
 <td>
 <p>The thermostat variable chooses the thermostat method.&nbsp; Options include:</p>
 <ul>
@@ -539,12 +551,29 @@ set ecutden 30 </pre>
 <li>ANDERSEN: stochastic thermostat, particle velocities are changed randomly with frequency 1/th_time with velocities sampled from a Maxwell distribution.</li>
 <li>LOWE: stochastic thermostat, similar to Andersen but with total momentum conservation.</li></ul>
 
+
+<pre>Syntax:
+set thermostat [option]</pre>
+
+<pre>Example:
+set thermostat ANDERSEN</pre>
+
 </td></tr>
 
 
 <tr>
-<td>&nbsp;set th_temp [thermostat temperature (K)]</td>
-<td>The th_temp variables sets the target thermostat temperature in Kelvin.&nbsp; The default value is 0 K.</td></tr>
+<td>&nbsp;set th_temp</td>
+<td>The th_temp variables sets the target thermostat temperature in Kelvin.&nbsp; The default value is 0 K.
+
+
+<pre>Syntax:
+set th_temp [thermostat temperature (K)]</pre>
+
+<pre>Example:
+set th_temp 1000</pre>
+
+</td>
+</tr>
 
 
 <tr>
