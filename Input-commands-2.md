@@ -577,54 +577,126 @@ set th_temp 1000</pre>
 
 
 <tr>
-<td colspan="1">&nbsp;set th_time [thermostat time scale (a.u.)]</td>
-<td colspan="1">The th_time variable sets the thermostat time constant.&nbsp; For the scaling thermostat, this corresponds to how quickly velocities are rescaled toward the target temperature.&nbsp; For stochastic thermostats, this controls the collision frequency.&nbsp; The default value is 5000.0 a.u.</td></tr>
+<td colspan="1">&nbsp;set th_time</td>
+<td colspan="1">The th_time variable sets the thermostat time constant.&nbsp; For the scaling thermostat, this corresponds to how quickly velocities are rescaled toward the target temperature.&nbsp; For stochastic thermostats, this controls the collision frequency.&nbsp; The default value is 5000.0 a.u.
+
+<pre>Syntax:
+set th_time [thermostat time scale (a.u.)]</pre>
+
+<pre>Example:
+set th_time 1000.0</pre>
+
+</td></tr>
 
 
 <tr>
-<td>&nbsp;set th_width [thermostat width (K)]</td>
-<td>The th_width variable sets the thermostat temperature window size for the scaling thermostat.&nbsp; Smaller values keep the temperature more tightly coupled to the reference temperature defined by th_temp, but can unphysically damp thermal fluctuations.&nbsp; Larger values may allow the temperature to stray undesirably far from the reference temperature.&nbsp; The default value is 100 K.</td></tr>
+<td>&nbsp;set th_width</td>
+<td>The th_width variable sets the thermostat temperature window size for the scaling thermostat.&nbsp; Smaller values keep the temperature more tightly coupled to the reference temperature defined by th_temp, but can unphysically damp thermal fluctuations.&nbsp; Larger values may allow the temperature to stray undesirably far from the reference temperature.&nbsp; The default value is 100 K.
+
+<pre>Syntax:
+set th_width [thermostat width (K)]</pre>
+
+<pre>Example:
+set th_width 300</pre>
+
+
+</td></tr>
 
 
 <tr>
-<td>&nbsp;set center_of_mass [option]</td>
+<td>&nbsp;set center_of_mass</td>
 <td>
 <p>&nbsp;Set desired behavior of the total system center of mass.&nbsp; Options include:</p>
 <ul>
 <li>FREE:&nbsp; System center of mass is allowed to move (default).</li>
-<li>FIXED:&nbsp; Particle velocities are shifted every ionic step to keep the center of mass position fixed.</li></ul></td></tr>
+<li>FIXED:&nbsp; Particle velocities are shifted every ionic step to keep the center of mass position fixed.</li></ul>
+
+<pre>Syntax:
+set center_of_mass [option]</pre>
+
+<pre>Example:
+set center_of_mass FIXED</pre>
+
+</td></tr>
+
+
 <tr>
-<td>&nbsp;set wf_extrapolation [option]</td>
+<td>&nbsp;set wf_extrapolation</td>
 <td>Sets algorithm used to choose starting guess for wavefunction at the beginning of each ionic iteration, using the previous ionic positions and wavefunction.&nbsp; Options include:
 <ul>
 <li>SIMPLE:&nbsp; linear extrapolation using stored wavefunction velocity.</li>
 <li>ASP:&nbsp;</li>
-<li>NTC:&nbsp;</li></ul></td></tr>
+<li>NTC:&nbsp;</li></ul>
+
+<pre>Syntax:
+set wf_extrapolation [option]</pre>
+
+<pre>Example:
+set wf_extrapolation simple</pre>
+
+</td></tr>
 
 
 <tr>
-<td>lock [atom name or species name]</td>
-<td>The lock command prevents any atom of the given species name or atom name from changing position during the simulation.</td></tr>
+<td>lock</td>
+<td>The lock command prevents any atom of the given species name or atom name from changing position during the simulation.
+
+
+<pre>Syntax:
+lock [atom name or species name]</pre>
+
+<pre>Example:
+lock H1</pre>
+
+</td></tr>
 
 
 <tr>
 <td colspan="1">savesys [.sys filename]</td>
-<td colspan="1">Save atomic positions, species and cell information in a .sys file for future restarting.&nbsp; Use in conjunction with the save command to checkpoint systems where the atoms have moved from their original positions.</td></tr>
+<td colspan="1">Save atomic positions, species and cell information in a .sys file for future restarting.&nbsp; Use in conjunction with the save command to checkpoint systems where the atoms have moved from their original positions.
+
+<pre>Syntax:
+savesys [.sys filename]</pre>
+
+<pre>Example:
+savesys testMD</pre>
+
+</td></tr>
 
 
 <tr>
 <td colspan="1">mdsave</td>
-<td colspan="1">Save a snapshot of the current ionic iteration (electronic orbitals, .sys file, and md iteration number) in a md.000[iteration #] subdirectory.</td></tr>
+<td colspan="1">Save a snapshot of the current ionic iteration (electronic orbitals, .sys file, and md iteration number) in a md.000[iteration #] subdirectory.
+
+<pre>Syntax:
+mdsave </pre>
+
+</td></tr>
 
 
 <tr>
-<td colspan="1">set mditer [ionic iteration #]</td>
-<td colspan="1">Use the mditer variable to manually override the iteration # stored by a past save command.&nbsp; By default, the code will automatically save and load the iteration number whenever the wavefunction is saved or loaded.</td></tr>
+<td colspan="1">set mditer</td>
+<td colspan="1">Use the mditer variable to manually override the iteration # stored by a past save command.&nbsp; By default, the code will automatically save and load the iteration number whenever the wavefunction is saved or loaded.
+
+<pre>Syntax:
+mditer [ionic iteration #]</pre>
+
+<pre>Example:
+mditer 10</pre>
+
+</td></tr>
 
 
 <tr>
-<td colspan="1">set savefreq [# of ionic steps]</td>
+<td colspan="1">set savefreq</td>
 <td colspan="1">Set this variable to automatically execute the mdsave command every savefreq ionic steps.&nbsp; This option is off by default.
+
+<pre>Syntax:
+set savefreq [# of ionic steps]</pre>
+
+<pre>Example:
+set savefreq 20</pre>
+
 </td></tr>
 
 
