@@ -701,8 +701,15 @@ set savefreq 20</pre>
 
 
 <tr>
-<td colspan="1">set_velocity [atom name] [vx] [vy] [vz] </td>
+<td colspan="1">set_velocity</td>
 <td colspan="1">Sets the velocity of the selected atom to the specified velocity.
+
+<pre>Syntax:
+set_velocity [atom name] [vx] [vy] [vz]</pre>
+
+<pre>Example:
+set_velocity H1 .02 .02 .02</pre>
+
 </td></tr>
 </tbody>
 </table>
@@ -718,13 +725,28 @@ set savefreq 20</pre>
 
 
 <tr>
-<td>set TD_dt&nbsp;[electronic time step (a.u.)]</td>
-<td>The electronic time step in atomic units.&nbsp; For Ehrenfest dynamics, where both electrons and atoms evolve in time simultaneously, define both the TD_dt and dt variables.</td></tr>
+<td>set TD_dt&nbsp;</td>
+<td>The electronic time step in atomic units.&nbsp; For Ehrenfest dynamics, where both electrons and atoms evolve in time simultaneously, define both the TD_dt and dt variables.
+
+<pre>Syntax:
+set TD_dt [electronic time step (a.u.)]</pre>
+
+<pre>Example:
+set TD_dt 0.01</pre>
+
+</td></tr>
 
 
 <tr>
-<td>set force_complex_wf ON</td>
+<td>set force_complex_wf</td>
 <td>When set to "ON", this variable forces the wave-functions to be complex, even in cases that only require real wave-functions. This is necessary for TDDFT runs.
+
+<pre>Syntax:
+set force_complex_wf [option]</pre>
+
+<pre>Example:
+set force_complex_wf ON</pre>
+
 </td></tr>
 </tbody></table>
 
