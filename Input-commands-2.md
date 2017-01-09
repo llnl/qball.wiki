@@ -436,8 +436,19 @@ set ecutden 30 </pre>
 <td colspan="1">set memory</td>
 <td colspan="1">&nbsp;
 
+Valid options are:</p>
+<ul>
+<li>HUGE/huge</li>
+<li>LARGE/large</li>
+<li>NORMAL/normal</li>
+<li>COMPACT/compact</li>
+</ul>
+
 <pre>Syntax:
 set memory [option]</pre>
+
+<pre>Example:
+set memory HUGE</pre>
 
 </td></tr>
 
