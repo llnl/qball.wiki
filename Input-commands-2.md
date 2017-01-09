@@ -151,7 +151,7 @@ set nempty 10</pre>
 <td>set fermi_temp</td>
 <td>The fermi_temp variable defines the occupation of states using a Fermi-Dirac distribution.&nbsp; Metallic systems require empty states and smearing to avoid charge sloshing and ensure smooth convergence.
 
-Note: `set fermi_temp` is deprecated. See `set smearing` and `set smearing_width`.
+Note: "set fermi_temp" is deprecated. See "set smearing" and "set smearing_width".
 
 <pre>Syntax:
 set fermi_temp [smearing width in Kelvin]</pre>
@@ -160,6 +160,40 @@ set fermi_temp [smearing width in Kelvin]</pre>
 set fermi_temp 300</pre>
 
 </td></tr>
+
+<tr>
+<td>set smearing </td>
+<td>The smearing variable defines the occupation of states using either a Gaussian or Fermi-Dirac distribution.&nbsp; Metallic systems require empty states and smearing to avoid charge sloshing and ensure smooth convergence.
+
+Valid options are:</p>
+<ul>
+<li>Gaussian/GAUSSIAN/gaussian</li>
+<li>Fermi/FERMI/fermi</li>
+</ul>
+
+<pre>Syntax:
+set smearing [option]</pre>
+
+<pre>Example:
+set smearing GAUSSIAN</pre>
+
+</td></tr>
+
+
+<tr>
+<td>set smearing_width </td>
+<td>
+
+The smearing_width variable specifies the degree of smearing in Rydberg. Partial occupancies are determined according to either a Fermi or Gaussian distribution, as specified by the smearing variable.
+<pre>Syntax:
+set smearing_width [smearing width in Rydberg]</pre>
+
+<pre>Example:
+set smearing_width 0.01</pre>
+
+</td></tr>
+
+
 
 
 <tr>
