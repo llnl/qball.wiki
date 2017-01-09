@@ -433,8 +433,13 @@ set ecutden 30 </pre>
 
 
 <tr>
-<td colspan="1">set memory [option]</td>
-<td colspan="1">&nbsp;</td></tr>
+<td colspan="1">set memory</td>
+<td colspan="1">&nbsp;
+
+<pre>Syntax:
+set memory [option]</pre>
+
+</td></tr>
 
 
 <tr>
