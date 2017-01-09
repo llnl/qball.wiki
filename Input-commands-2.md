@@ -602,6 +602,25 @@ set atoms_dyn MD</pre>
 </td></tr>
 
 
+
+<tr>
+<td>set cell_dyn</td>
+<td>
+<p>The cell_dyn variable defines the method used to change the shape and volume of the cell.&nbsp; Options include:</p>
+<ul>
+<li>LOCKED:&nbsp; do not allow the cell to change shape (default)</li>
+<li>SD:&nbsp; steepest descent</li>
+</ul>
+<p>Note that the variable "stress" must be set to "ON" to allow the cell shape and/or volume to change.</p>
+<pre>Syntax:
+set cell_dyn [option]</pre>
+
+<pre>Example:
+set cell_dyn SD</pre>
+
+</td></tr>
+
+
 <tr>
 <td>
 <p>set threshold_force<span class="confluence-link">&nbsp;</span></p></td>
