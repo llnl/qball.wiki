@@ -285,6 +285,19 @@ set threshold_scf 1e-5 4</pre>
 
 
 <tr>
+<td colspan="1">set stress</td>
+<td colspan="1">Setting the stress variable to "ON" enables cell dynamics and prints the stress tensor to the output file. The default value is "OFF".
+
+<pre>Syntax:
+set stress [option]</pre>
+
+<pre>Example:
+set stress ON</pre>
+
+</td></tr>
+
+
+<tr>
 <td colspan="1">set iprint</td>
 <td colspan="1">The iprint variable controls how often the occupation and eigenvalues are printed to output when empty states are used.&nbsp; The default value is 1, i.e. printing occupation and eigenvalues after every scf iteration.
 
@@ -608,8 +621,8 @@ set atoms_dyn MD</pre>
 <td>
 <p>The cell_dyn variable defines the method used to change the shape and volume of the cell.&nbsp; Options include:</p>
 <ul>
-<li>LOCKED:&nbsp; do not allow the cell to change shape (default)</li>
-<li>SD:&nbsp; steepest descent</li>
+<li>LOCKED:&nbsp; do not allow the cell to change shape or volume (default)</li>
+<li>SD:&nbsp; relax via steepest descent</li>
 </ul>
 <p>Note that the variable "stress" must be set to "ON" to allow the cell shape and/or volume to change.</p>
 <pre>Syntax:
