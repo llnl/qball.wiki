@@ -458,7 +458,7 @@ set memory HUGE</pre>
 <td colspan="1">&nbsp;
 
 <pre>Syntax:
-set hubbard_u [species] [U (Ha)] [orbital l local]/pre>
+set hubbard_u [species] [U (Ha)] [orbital l local]</pre>
 
 </td></tr>
 
@@ -470,6 +470,9 @@ set hubbard_u [species] [U (Ha)] [orbital l local]/pre>
 <pre>Syntax:
 set savewffreq [# of steps] [filebase] [orbital # (optional)]</pre>
 
+<pre>Example:
+set savewffreq 100 restart/gs</pre>
+
 </td></tr>
 
 
@@ -479,6 +482,9 @@ set savewffreq [# of steps] [filebase] [orbital # (optional)]</pre>
 
 <pre>Syntax:
 set savedenfreq [# of steps] [filebase (optional)]</pre>
+
+<pre>Example:
+set savedenfreq 100 restart/gs</pre>
 
 </td></tr>
 
