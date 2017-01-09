@@ -151,6 +151,8 @@ set nempty 10</pre>
 <td>set fermi_temp</td>
 <td>The fermi_temp variable defines the occupation of states using a Fermi-Dirac distribution.&nbsp; Metallic systems require empty states and smearing to avoid charge sloshing and ensure smooth convergence.
 
+Note: `set fermi_temp` is deprecated. See `set smearing` and `set smearing_width`.
+
 <pre>Syntax:
 set fermi_temp [smearing width in Kelvin]</pre>
 
@@ -456,6 +458,8 @@ set memory HUGE</pre>
 <tr>
 <td colspan="1">set hubbard_u</td>
 <td colspan="1">&nbsp;
+
+Note that the U parameter is set in Hartrees!
 
 <pre>Syntax:
 set hubbard_u [species] [U (Ha)] [orbital l local]</pre>
