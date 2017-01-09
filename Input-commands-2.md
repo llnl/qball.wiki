@@ -444,17 +444,32 @@ set memory [option]</pre>
 
 <tr>
 <td colspan="1">set hubbard_u</td>
-<td colspan="1">&nbsp;</td></tr>
+<td colspan="1">&nbsp;
+
+<pre>Syntax:
+set hubbard_u</pre>
+
+</td></tr>
 
 
 <tr>
-<td colspan="1">set savewffreq [# of steps] [filebase] [orbital # (optional)]</td>
-<td colspan="1">&nbsp;</td></tr>
+<td colspan="1">set savewffreq</td>
+<td colspan="1">&nbsp;
+
+<pre>Syntax:
+set savewffreq [# of steps] [filebase] [orbital # (optional)]</pre>
+
+</td></tr>
 
 
 <tr>
-<td colspan="1">set savedenfreq [# of steps] [filebase (optional)]</td>
-<td colspan="1">&nbsp;</td></tr>
+<td colspan="1">set savedenfreq</td>
+<td colspan="1">&nbsp;
+
+<pre>Syntax:
+set savedenfreq [# of steps] [filebase (optional)]</pre>
+
+</td></tr>
 
 
 <tr>
