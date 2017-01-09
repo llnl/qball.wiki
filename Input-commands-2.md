@@ -635,6 +635,34 @@ set cell_dyn SD</pre>
 
 
 <tr>
+<td>set cell_lock</td>
+<td>
+<p>The cell_lock variable defines which characteristics of the cell will remain fixed during cell dynamics. The default setting is "OFF". &nbsp; Options include:</p>
+<ul>
+<li>A:&nbsp; Lock the 'A' lattice vector.</li>
+<li>B:&nbsp; Lock the 'B' lattice vector.</li>
+<li>C:&nbsp; Lock the 'C' lattice vector.</li>
+<li>R:&nbsp; Lock the aspect ratio.</li>
+<li>S:&nbsp; Lock the shape of the cell.</li>
+<li>V:&nbsp; Lock the volume of the cell.</li>
+</ul>
+
+<p>Multiple options may be chosen by concatenating two or more of the above characters, as done in the first example.</p>
+
+<pre>Syntax:
+set cell_lock [options]</pre>
+
+<pre>Example 1:
+set cell_lock ACV</pre>
+
+<pre>Example 2:
+set cell_lock S</pre>
+
+</td></tr>
+
+
+
+<tr>
 <td>
 <p>set threshold_force<span class="confluence-link">&nbsp;</span></p></td>
 <td>The threshold_force variable stops the simulation once the magnitude of the maximum force component on any atom remains less than the threshold amount over the chosen number of ionic steps.
