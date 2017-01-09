@@ -458,7 +458,7 @@ set memory HUGE</pre>
 <td colspan="1">&nbsp;
 
 <pre>Syntax:
-set hubbard_u</pre>
+set hubbard_u [species] [U (Ha)] [orbital l local]/pre>
 
 </td></tr>
 
