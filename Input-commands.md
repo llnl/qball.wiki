@@ -169,7 +169,7 @@ set fermi_temp 300</pre>
 
 <tr>
 <td>set smearing </td>
-<td>The smearing variable defines the occupation of states using either a Gaussian or Fermi-Dirac distribution.&nbsp; Metallic systems require empty states and smearing to avoid charge sloshing and ensure smooth convergence.
+<td>The smearing variable defines the occupation of states using either a Gaussian or Fermi-Dirac distribution. Metallic systems require empty states and smearing to avoid charge sloshing and ensure smooth convergence.
 
 Valid options are:</p>
 <ul>
@@ -190,12 +190,12 @@ set smearing GAUSSIAN</pre>
 <td>set smearing_width </td>
 <td>
 
-The smearing_width variable specifies the degree of smearing in Rydberg. Partial occupancies are determined according to either a Fermi or Gaussian distribution, as specified by the smearing variable.
+The smearing_width variable specifies the degree of smearing. Partial occupancies are determined according to either a Fermi or Gaussian distribution, as specified by the smearing variable. It must be followed by the units in dimensions of energy (you can use "kelvin" for degrees kelvin times the Boltzmann constant).
 <pre>Syntax:
-set smearing_width [smearing width in Rydberg]</pre>
+set smearing_width [smearing width] [units]</pre>
 
 <pre>Example:
-set smearing_width 0.01</pre>
+set smearing_width 0.01 rydberg</pre>
 
 </td></tr>
 
