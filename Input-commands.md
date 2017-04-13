@@ -40,7 +40,7 @@ species hydrogen hydrogen.xml </pre>
 <td>The atom command defines a specific instance of a particular species (predefined with the species command) with a unique atom name, and the three coordinates of the position followed by its units. The velocity can also be specified in with four additional arguments (the three values and the units).
 
 <pre>Syntax: 
-atom [atom name] [species name] [position vector] [velocity vector (optional)]
+atom [atom name] [species name] [position vector] [position units] [velocity vector and units (optional)]
 </pre>
 
 <pre>Examples:
@@ -65,13 +65,13 @@ set nrowmax 32</pre>
 
 <tr>
 <td>set ecut </td>
-<td>The ecut variable defines the wavefunction basis and is given in Rydbergs.
+<td>The ecut variable defines the wavefunction basis, the value must be followed by its units in dimensions of energy.
 
 <pre>Syntax:
-set ecut [value (Ry)]</pre>
+set ecut units</pre>
 
 <pre>Example:
-set ecut 50</pre>
+set ecut 50 rydberg</pre>
 
 </td></tr>
 
