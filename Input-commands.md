@@ -10,13 +10,13 @@
 <tr>
 <td>set cell</td>
 
-<td>The cell variable defines the periodic simulation box.&nbsp; Nine arguments define the three cell vectors; they must be space-separated and given in atomic units.
+<td>The cell variable defines the periodic simulation box.&nbsp; Nine arguments define the three cell vectors; they must be followed by units of length in which the values are given.
 
 <pre>Syntax: 
 set cell <span class="confluence-link">[a0 vector]</span> <span class="confluence-link">[a1 vector]</span> <span class="confluence-link">[a2 vector]</span></pre>
 
 <pre>Example:
-set cell 1 0 0 0 1 0 0 0 1</pre>
+set cell 1 0 0 0 1 0 0 0 1 bohr</pre>
 
 </td></tr>
 
