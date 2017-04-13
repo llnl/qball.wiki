@@ -1,10 +1,6 @@
 <h2> Units </h2>
 
-Qball asks the user to provide explicitly the units for commands and variables. The following is a table of units known to qball:
-
-Dimensions | Units | Description ||
------------|-------|-------------||
-Length     | bohr  |             ||
+Qball asks the user to provide explicitly the units for commands and variables. This makes the input file more readable and less likely to have errors.
 
 <h2>Basic Commands</h2>
 <p>These commands are used to set the basic system details, such as atomic positions, pseudopotentials, and electronic wavefunction properties and convergence.</p>
