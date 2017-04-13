@@ -42,8 +42,10 @@ species hydrogen hydrogen.xml </pre>
 <pre>Syntax: 
 atom [atom name] [species name] [position vector] [velocity vector (optional)] </pre>
 
-<pre>Example:
-atom H1 hydrogen 0.0 0.0 0.0</pre>
+<pre>Examples:
+atom H1 hydrogen 0.0 0.0 0.0 angstrom
+atom C3 carbon   2.0 0.0 0.0 bohr 0.0 0.0 0.0 atomicvelocity
+</pre>
 
 </td></tr>
 
