@@ -37,10 +37,11 @@ species hydrogen hydrogen.xml </pre>
 
 <tr>
 <td>atom </td>
-<td>The atom command defines a specific instance of a particular species (predefined with the species command) with a unique atom name, and position (in a.u.).&nbsp; The velocity can also be specified in units of Bohr*hbar/Hartree with three additional arguments.&nbsp;
+<td>The atom command defines a specific instance of a particular species (predefined with the species command) with a unique atom name, and the three coordinates of the position followed by its units. The velocity can also be specified in with four additional arguments (the three values and the units).
 
 <pre>Syntax: 
-atom [atom name] [species name] [position vector] [velocity vector (optional)] </pre>
+atom [atom name] [species name] [position vector] [velocity vector (optional)]
+</pre>
 
 <pre>Examples:
 atom H1 hydrogen 0.0 0.0 0.0 angstrom
