@@ -108,7 +108,7 @@ and then we load the wave-functions that we obtained from the ground state calcu
 
 If you had a look at the <tt>md.sys</tt> you probably noticed that after the positions for each atom, there are three zeros. These zeros are the components of the velocities. So to get the proton moving in our real-time calculation, we need to give it some velocity. We do this with the <tt>set_velocity</tt> command. For example, to set a velocity of 0.1 atomic units in the x direction we add
 
-      set_velocity +proton 0.1 0.0 0.0
+      set_velocity +proton 0.1 0.0 0.0 atomicvelocity
 
 to our input file. Of course, we could have set the velocity when we added the proton while setting up the ground state calculation. However, using <tt>set_velocity</tt> is more convenient since we can change the velocity without having to redo the ground state calculation (which does not depend on the ionic velocities in any case).
 
