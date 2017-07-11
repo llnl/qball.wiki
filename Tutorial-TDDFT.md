@@ -10,40 +10,40 @@ In order to accurately simulate the interaction of the proton with the electrons
 
 First, we generate a file with the coordinates of an aluminum supercell with 32 atoms (for actual calculations you probably need a larger cell). Call it <tt>al32.sys</tt> and copy the following content:
 
-     set cell 15.306 0.0 0.0 0.0 15.306 0.0 0.0 0.0 15.306
+     set cell 15.306 0.0 0.0 0.0 15.306 0.0 0.0 0.0 15.306 bohr
      species aluminum Al.xml
-     atom   Al1   aluminum   0.000000    0.000000    0.000000
-     atom   Al2   aluminum   3.826500    3.826500    0.000000
-     atom   Al3   aluminum   3.826500    0.000000    3.826500
-     atom   Al4   aluminum   0.000000    3.826500    3.826500
-     atom   Al5   aluminum  -7.653000    0.000000    0.000000
-     atom   Al6   aluminum  -3.826500    3.826500    0.000000
-     atom   Al7   aluminum  -3.826500    0.000000    3.826500
-     atom   Al8   aluminum  -7.653000    3.826500    3.826500
-     atom   Al9   aluminum   0.000000   -7.653000    0.000000
-     atom   Al10  aluminum   3.826500   -3.826500    0.000000
-     atom   Al11  aluminum   3.826500   -7.653000    3.826500
-     atom   Al12  aluminum   0.000000   -3.826500    3.826500
-     atom   Al13  aluminum   0.000000    0.000000   -7.653000
-     atom   Al14  aluminum   3.826500    3.826500   -7.653000
-     atom   Al15  aluminum   3.826500    0.000000   -3.826500
-     atom   Al16  aluminum   0.000000    3.826500   -3.826500
-     atom   Al17  aluminum   0.000000   -7.653000   -7.653000
-     atom   Al18  aluminum   3.826500   -3.826500   -7.653000
-     atom   Al19  aluminum   3.826500   -7.653000   -3.826500
-     atom   Al20  aluminum   0.000000   -3.826500   -3.826500
-     atom   Al21  aluminum  -7.653000    0.000000   -7.653000
-     atom   Al22  aluminum  -3.826500    3.826500   -7.653000
-     atom   Al23  aluminum  -3.826500    0.000000   -3.826500
-     atom   Al24  aluminum  -7.653000    3.826500   -3.826500
-     atom   Al25  aluminum  -7.653000   -7.653000    0.000000
-     atom   Al26  aluminum  -3.826500   -3.826500    0.000000
-     atom   Al27  aluminum  -3.826500   -7.653000    3.826500
-     atom   Al28  aluminum  -7.653000   -3.826500    3.826500
-     atom   Al29  aluminum  -7.653000   -7.653000   -7.653000
-     atom   Al30  aluminum  -3.826500   -3.826500   -7.653000
-     atom   Al31  aluminum  -3.826500   -7.653000   -3.826500
-     atom   Al32  aluminum  -7.653000   -3.826500   -3.826500
+     atom   Al1   aluminum   0.000000    0.000000    0.000000 bohr
+     atom   Al2   aluminum   3.826500    3.826500    0.000000 bohr
+     atom   Al3   aluminum   3.826500    0.000000    3.826500 bohr
+     atom   Al4   aluminum   0.000000    3.826500    3.826500 bohr
+     atom   Al5   aluminum  -7.653000    0.000000    0.000000 bohr
+     atom   Al6   aluminum  -3.826500    3.826500    0.000000 bohr
+     atom   Al7   aluminum  -3.826500    0.000000    3.826500 bohr
+     atom   Al8   aluminum  -7.653000    3.826500    3.826500 bohr
+     atom   Al9   aluminum   0.000000   -7.653000    0.000000 bohr
+     atom   Al10  aluminum   3.826500   -3.826500    0.000000 bohr
+     atom   Al11  aluminum   3.826500   -7.653000    3.826500 bohr
+     atom   Al12  aluminum   0.000000   -3.826500    3.826500 bohr
+     atom   Al13  aluminum   0.000000    0.000000   -7.653000 bohr
+     atom   Al14  aluminum   3.826500    3.826500   -7.653000 bohr
+     atom   Al15  aluminum   3.826500    0.000000   -3.826500 bohr
+     atom   Al16  aluminum   0.000000    3.826500   -3.826500 bohr
+     atom   Al17  aluminum   0.000000   -7.653000   -7.653000 bohr
+     atom   Al18  aluminum   3.826500   -3.826500   -7.653000 bohr
+     atom   Al19  aluminum   3.826500   -7.653000   -3.826500 bohr
+     atom   Al20  aluminum   0.000000   -3.826500   -3.826500 bohr
+     atom   Al21  aluminum  -7.653000    0.000000   -7.653000 bohr
+     atom   Al22  aluminum  -3.826500    3.826500   -7.653000 bohr
+     atom   Al23  aluminum  -3.826500    0.000000   -3.826500 bohr
+     atom   Al24  aluminum  -7.653000    3.826500   -3.826500 bohr
+     atom   Al25  aluminum  -7.653000   -7.653000    0.000000 bohr
+     atom   Al26  aluminum  -3.826500   -3.826500    0.000000 bohr
+     atom   Al27  aluminum  -3.826500   -7.653000    3.826500 bohr
+     atom   Al28  aluminum  -7.653000   -3.826500    3.826500 bohr
+     atom   Al29  aluminum  -7.653000   -7.653000   -7.653000 bohr
+     atom   Al30  aluminum  -3.826500   -3.826500   -7.653000 bohr
+     atom   Al31  aluminum  -3.826500   -7.653000   -3.826500 bohr
+     atom   Al32  aluminum  -7.653000   -3.826500   -3.826500 bohr
 
 Make sure you understand what the commands in the file do. You will need the [[Al.xml|https://raw.githubusercontent.com/LLNL/qball/master/examples/tutorial/pseudos/Al.xml]] pseudopotential file.
 
