@@ -14,9 +14,9 @@ We will now generate a basic Qball input file. This can be a text file with any 
 
 First we define the simulation cell by setting the <tt>cell</tt> variable:
 
-     set cell 15 0 0 0 15 0 0 0 15
+     set cell 15 0 0 0 15 0 0 0 15 bohr
 
-The values define the lattice vectors of the simulation cell in atomic units (bohr). 
+The values define the lattice vectors of the simulation cell. In this case we use atomic units (bohr). 
 
 Now we need to define the types of the atoms/ions we intend to simulate using the <tt>species</tt> command
 
@@ -26,25 +26,23 @@ The first argument is the name of the species. This name will later be used to d
 
 Now we need to add the actual atoms using the <tt>atom</tt> command
 
-     atom H1 hydrogen 0.0 0.0 0.0
+     atom H1 hydrogen 0.0 0.0 0.0 bohr
 
-The first argument is a unique name for the atom. The second argument is the name of the species, declared previously using <tt>species</tt>. The next three numbers give the position of the atom in the cell. The values are in atomic units (Bohr).
+The first argument is a unique name for the atom. The second argument is the name of the species, declared previously using <tt>species</tt>. The next three numbers give the position of the atom in the cell.
 
-Optionally, you can add the velocity of the atom as another three numbers (in atomic units, Bohr*hbar/Hartree).
+Optionally, you can add the velocity of the atom as another three numbers.
 
 Next, we define the size of the plane-wave basis by setting the energy cutoff using the <tt>ecut</tt> variable
 
-     set ecut 30
-
-The value is expected in Rydberg atomic units.
+     set ecut 30 rydberg
 
 Now we specify the optimization method, or eigensolver, for the electronic wave-functions. In this case we use the preconditioned steepest descent (PSD) method
 
      set wf_dyn PSD
 
-We also specify the cutoff for the preconditioner (in Rydberg)
+We also specify the cutoff for the preconditioner
 
-     set ecutprec 4
+     set ecutprec 4 rydberg
 
 Finally, we set the converge criterion for the self-consistent iteration as
 
@@ -80,7 +78,7 @@ Now read the file using <tt>less out.log</tt> or your favorite text file reader.
 
 First qball will print some information about the version and the system it is running on. Then it will print back the command it receives, like this
 
-     <!-- [qball] set cell 15 0 0 0 15 0 0 0 15 -->
+     <!-- [qball] set cell 15 0 0 0 15 0 0 0 15 bohr -->
 
 Note that qball prints `<!--- --->` around the output. This syntax defines a line as an XML comment, so that XML parsers don't get confused by it.
 
