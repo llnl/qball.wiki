@@ -65,10 +65,10 @@ Since the system is metallic we have to adjust a few parameters. First, we will 
 
       set nempty 12
 
-and now add some smearing with an electronic temperature of 1000 K (0.006333621 Rydberg). This is done with the commands
+and now add some smearing with an electronic temperature of 1000 K. This is done with the commands
 
       set smearing fermi
-      set smearing_width 0.006333621
+      set smearing_width 1000 kelvin
 
 Finally we reduce the amount of charge mixing a bit with
 
