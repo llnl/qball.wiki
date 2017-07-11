@@ -114,7 +114,7 @@ to our input file. Of course, we could have set the velocity when we added the p
 
 Now we need to tell Qball how to propagate the electrons and the ions. For the electrons, we set the variable <tt>wf_dyn</tt>. In real-time TDDFT this variable selects the propagator we want to use. In this case we want the enforced time-reversal symmetry propagator, so we set <tt>wf_dyn</tt>  to <tt>ETRS</tt> (fourth-order Runge-Kutta, <tt>FORKTD</tt>, is another reasonable alternative). We set the propagation for the ions with the variable <tt>atoms_dyn</tt>. For example, if we want to do molecular dynamics we set <tt>atoms_dyn</tt> to <tt>MD</tt>.
 
-Finally, we need to set the time-step for the time integration. In Qball this is controlled by two variables, <tt>dt</tt> for the ions, and <tt>TD_dt</tt> for the electrons. Both must have the same value. We need to do some work to find the optimum value for the time-step. we will do this in the next step, for the moment set both time-step variables to <tt>0.1</tt>.
+Finally, we need to set the time-step for the time integration. In Qball this is controlled by two variables, <tt>dt</tt> for the ions, and <tt>TD_dt</tt> for the electrons. Both must have the same value. We need to do some work to find the optimum value for the time-step. we will do this in the next step, for the moment set both time-step variables to <tt>0.1 atomictime</tt>.
 
 We now can add the run command. For TDDFT the first number will determine the number of time-steps we want to do and the second number should always be 1. So, to perform 100 iteration we would use
 
