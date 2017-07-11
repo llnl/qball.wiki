@@ -22,7 +22,9 @@ Now we need to define the types of the atoms/ions we intend to simulate using th
 
      species hydrogen H_PBE.xml
 
-The first argument is the name of the species. This name will later be used to define the coordinates of instances of the species in our simulation cell. The second argument is the name of a pseudopotential file. Qball uses its own pseudopotential format. You can download the file [here](https://raw.githubusercontent.com/LLNL/qball/master/examples/sih4/H_PBE.xml).
+The first argument is the name of the species. This name will later be used to define the coordinates of instances of the species in our simulation cell. The second argument is the name of a pseudopotential file. Qball uses its own pseudopotential format. You can download the file [here](https://raw.githubusercontent.com/LLNL/qball/master/examples/sih4/H_PBE.xml). On many systems, you can get the file directly from the terminal by typing
+
+     wget https://raw.githubusercontent.com/LLNL/qball/master/examples/sih4/H_PBE.xml
 
 Now we need to add the actual atoms using the <tt>atom</tt> command
 
