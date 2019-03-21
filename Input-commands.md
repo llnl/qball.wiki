@@ -892,7 +892,7 @@ set force_complex_wf ON</pre>
 
 <tr>
 <td>set vector_potential_dynamics</td>
-<td>Selects the dynamics of the uniform vector potential. The options are "none", where no dynamics is used, and "polarization", where the polarization of the cell is taken into account following the approach of [Bertsch et al. [Phys. Rev. B 62 7998 (2000)]](https://doi.org/10.1103/PhysRevB.62.7998)
+<td>Selects the dynamics of the uniform vector potential. The options are "none", where no dynamics is used, and "polarization", where the polarization of the cell is taken into account following the approach of <a href="https://doi.org/10.1103/PhysRevB.62.7998">Bertsch et al. [Phys. Rev. B 62 7998 (2000)]</a>
 
 <pre>Syntax:
 set vector_potential_dynamics [option]</pre>
