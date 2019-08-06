@@ -82,9 +82,9 @@ and you should see something like this
 <release> qball alsos </release>
 <npes> 1 </npes>
 <nthreads> 64 </nthreads>
-<user> xtd2019 </user>
-<sysname> Linux </sysname>
-<nodename> cori01 </nodename>
-<start_time> 2019-08-06T05:08:17Z </start_time>
 <!-- [qball] 
 ```
+
+If you do, congratulations, you have compiled Qball sucessfully.
+
+Now you can go have a beer, unless you are doing the Qball tutorial. In that case finish the tutorial and then go get a beer.
