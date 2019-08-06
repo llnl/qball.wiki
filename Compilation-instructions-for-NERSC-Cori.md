@@ -47,3 +47,44 @@ make -j4 install
 ```
 
 Now you should have a qball binary in your home. (check with `ls ~/bin`).
+
+To check that it works run
+
+```
+$HOME/bin/qball
+```
+
+and you should see something like this
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+                   ___________________________
+                   |                         |
+                   | qball alsos             |
+                   |                         |
+                   |                         |
+                   |                         |
+                   |                         |
+                   |                         |
+                   |                         |
+                   |                         |
+                   |                         |
+                   |      Lawrence Livermore |
+                   |     National Laboratory |
+                   |                         |
+                   | Copyright (c) 2003-2016 |
+                   |_________________________|
+
+-->
+<qbox:simulation xmlns:qbox="http://www.quantum-simulation.org/ns/fpmd/fpmd-1.0">
+<release> qball alsos </release>
+<npes> 1 </npes>
+<nthreads> 64 </nthreads>
+<user> xtd2019 </user>
+<sysname> Linux </sysname>
+<nodename> cori01 </nodename>
+<start_time> 2019-08-06T05:08:17Z </start_time>
+<!-- [qball] 
+```
