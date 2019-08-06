@@ -2,4 +2,4 @@ Welcome to the qball wiki!
 
 * [[Input commands]]
 * [[Tutorial]]
-* [[Compilation instructions]]
+* [[Compilation instructions for NERSC Cori]]
